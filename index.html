@@ -13,7 +13,7 @@ header{background:#0a2540;color:white;padding:35px 20px;text-align:center}
 .logo small{color:#00a651;font-size:20px}
 h1{margin:15px 0 5px;font-size:36px}
 p{font-size:18px;line-height:1.5}
-.btn{display:inline-block;background:#00c853;color:white;padding:15px 30px;border-radius:8px;text-decoration:none;font-weight:bold;margin:10px 5px}
+.btn{display:inline-block;background:#00c853;color:white;padding:15px 30px;border-radius:8px;text-decoration:none;font-weight:bold;margin:10px 5px;border:0;font-size:18px;cursor:pointer;width:100%}
 .lang button{padding:8px 16px;margin:5px;border:0;border-radius:20px;font-weight:bold;cursor:pointer}
 section{padding:30px 20px;max-width:800px;margin:auto}
 .card{background:white;border-radius:12px;margin:20px 0;overflow:hidden}
@@ -21,6 +21,9 @@ section{padding:30px 20px;max-width:800px;margin:auto}
 .card div{padding:5px 20px 15px}
 footer{text-align:center;padding:25px;color:#444}
 a{color:#00a651}
+input,select,textarea{width:100%;padding:14px;margin:8px 0 15px;border:1px solid #ccc;border-radius:8px;font-size:17px;box-sizing:border-box}
+label{font-weight:bold}
+.price{background:#e8f5e9;padding:15px;border-radius:8px;margin:15px 0}
 </style>
 </head>
 <body>
@@ -30,7 +33,7 @@ a{color:#00a651}
 <h1>TradeLink Global</h1>
 <p data-en="Connecting buyers and sellers to do business worldwide." data-fr="Connecter les acheteurs et les vendeurs pour faire du business dans le monde entier."></p>
 <p>USA • Togo • Ghana • Benin • Ivory Coast</p>
-<a class="btn" href="https://wa.me/13477066036" data-en="Contact Us on WhatsApp" data-fr="Contactez-nous sur WhatsApp"></a>
+<a class="btn" style="width:auto" href="#register" data-en="Register Now" data-fr="S'inscrire Maintenant"></a>
 </header>
 <section>
 <div class="card"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1000"><div><h2 data-en="🤝 Buyers & Sellers Platform" data-fr="🤝 Plateforme Acheteurs & Vendeurs"></h2><p data-en="A platform where sellers and buyers meet and do business together." data-fr="Une plateforme où les vendeurs et les acheteurs se rencontrent et font du business ensemble."></p></div></div>
@@ -38,6 +41,24 @@ a{color:#00a651}
 <div class="card"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1000"><div><h2 data-en="🚗 Car Rental" data-fr="🚗 Location de Voiture"></h2><p data-en="Rent a car in the USA, Togo, Ghana, Benin, and Ivory Coast." data-fr="Louez une voiture aux USA, au Togo, au Ghana, au Bénin et en Côte d'Ivoire."></p></div></div>
 <div class="card"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1000"><div><h2 data-en="🏠 Apartment Rental" data-fr="🏠 Location d'Appartements"></h2><p data-en="Apartments for short stay and long stay in the USA, Togo, Ghana, Benin, and Ivory Coast." data-fr="Appartements pour court séjour et long séjour aux USA, au Togo, au Ghana, au Bénin et en Côte d'Ivoire."></p></div></div>
 <div class="card"><img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1000"><div><h2 data-en="🌍 Import & Export" data-fr="🌍 Import & Export"></h2><p data-en="We help you import and export products between the USA and Africa." data-fr="Nous vous aidons à importer et exporter des produits entre les USA et l'Afrique."></p></div></div>
+
+<div class="card" id="register"><div>
+<h2 data-en="📝 Register - Buyers & Sellers" data-fr="📝 Inscription - Acheteurs & Vendeurs"></h2>
+<div class="price">
+<p><b>USA, Europe, Asia, Australia, North America, South America</b><br>
+Premium: $15 / Monthly<br>Gold: $10 / Monthly<br>Silver: $7 / Monthly</p>
+<p><b>African Countries / Pays Africains</b><br>5000 FCFA / Monthly</p>
+</div>
+<label>Full Name / Nom Complet</label><input id="name">
+<label>I am / Je suis</label>
+<select id="type"><option>Buyer / Acheteur</option><option>Seller / Vendeur</option><option>Buyer & Seller / Acheteur & Vendeur</option></select>
+<label>Country / Pays</label><input id="country">
+<label>WhatsApp Number</label><input id="whats">
+<label>Plan / Formule</label>
+<select id="plan"><option>Premium - $15 Monthly</option><option>Gold - $10 Monthly</option><option>Silver - $7 Monthly</option><option>Africa - 5000 FCFA Monthly</option></select>
+<label>Product to Buy / Sell - Produit à Acheter / Vendre</label><textarea id="product"></textarea>
+<button class="btn" onclick="register()" data-en="Register on WhatsApp" data-fr="S'inscrire sur WhatsApp"></button>
+</div></div>
 </section>
 <footer><p>TradeLink Global</p><p><a href="mailto:tradelinkglobal9@gmail.com">tradelinkglobal9@gmail.com</a></p></footer>
 <script>
@@ -45,6 +66,10 @@ function setLang(l){document.documentElement.lang=l;localStorage.setItem('lang',
 let saved=localStorage.getItem('lang');
 let auto=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
 setLang(saved||auto);
+function register(){
+let msg="Hello TradeLink Global, I want to register.%0AName: "+name.value+"%0AType: "+type.value+"%0ACountry: "+country.value+"%0AWhatsApp: "+whats.value+"%0APlan: "+plan.value+"%0AProduct: "+product.value;
+window.open("https://wa.me/13477066036?text="+msg);
+}
 </script>
 </body>
 </html>
