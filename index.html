@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>TradeLink Global</title>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#111}
@@ -10,6 +11,7 @@ header{background:#0a2540;color:white;padding:40px 20px;text-align:center}
 h1{margin:0;font-size:36px}
 p{font-size:18px;line-height:1.5}
 .btn{display:inline-block;background:#00c853;color:white;padding:15px 30px;border-radius:8px;text-decoration:none;font-weight:bold;margin:10px 5px}
+.lang button{padding:8px 16px;margin:5px;border:0;border-radius:20px;font-weight:bold;cursor:pointer}
 section{padding:30px 20px;max-width:800px;margin:auto}
 .card{background:white;padding:20px;border-radius:12px;margin:15px 0}
 footer{text-align:center;padding:25px;color:#444}
@@ -18,22 +20,25 @@ a{color:#00a651}
 </head>
 <body>
 <header>
+<div class="lang"><button onclick="setLang('en')">EN</button><button onclick="setLang('fr')">FR</button></div>
 <h1>TradeLink Global</h1>
-<p>Connecting buyers and sellers to do business worldwide.</p>
-<p>Connecter les acheteurs et les vendeurs pour faire du business dans le monde entier.</p>
-<p>USA • Togo • Ghana • Benin / Bénin • Ivory Coast / Côte d'Ivoire</p>
-<a class="btn" href="https://wa.me/13477066036">Contact Us on WhatsApp / Contactez-nous sur WhatsApp</a>
+<p data-en="Connecting buyers and sellers to do business worldwide." data-fr="Connecter les acheteurs et les vendeurs pour faire du business dans le monde entier."></p>
+<p data-en="USA • Togo • Ghana • Benin • Ivory Coast" data-fr="USA • Togo • Ghana • Bénin • Côte d'Ivoire"></p>
+<a class="btn" href="https://wa.me/13477066036" data-en="Contact Us on WhatsApp" data-fr="Contactez-nous sur WhatsApp"></a>
 </header>
 <section>
-<div class="card"><h2>🤝 Buyers & Sellers Platform / Plateforme Acheteurs & Vendeurs</h2><p>A platform where sellers and buyers meet and do business together.</p><p>Une plateforme où les vendeurs et les acheteurs se rencontrent et font du business ensemble.</p></div>
-<div class="card"><h2>🥦 Buy & Sell in Large Quantities / Achat & Vente en Grande Quantité</h2><p>All categories of vegetables, dried fruits (pineapple, mangoes, oranges), and cashew nuts in large quantities.</p><p>Toutes catégories de légumes, fruits séchés (ananas, mangues, oranges) et noix de cajou en grande quantité.</p></div>
-<div class="card"><h2>🚗 Car Rental / Location de Voiture</h2><p>Rent a car in the USA, Togo, Ghana, Benin, and Ivory Coast.</p><p>Louez une voiture aux USA, au Togo, au Ghana, au Bénin et en Côte d'Ivoire.</p></div>
-<div class="card"><h2>🏠 Apartment Rental / Location d'Appartement</h2><p>Apartments for short stay and long stay in the USA, Togo, Ghana, Benin, and Ivory Coast.</p><p>Appartements pour court séjour et long séjour aux USA, au Togo, au Ghana, au Bénin et en Côte d'Ivoire.</p></div>
+<div class="card"><h2 data-en="🤝 Buyers & Sellers Platform" data-fr="🤝 Plateforme Acheteurs & Vendeurs"></h2><p data-en="A platform where sellers and buyers meet and do business together." data-fr="Une plateforme où les vendeurs et les acheteurs se rencontrent et font du business ensemble."></p></div>
+<div class="card"><h2 data-en="📦 Buy & Sell in Large Quantities" data-fr="📦 Achat & Vente en Grande Quantité"></h2><p data-en="All categories of vegetables, dried fruits (pineapple, mangoes, oranges), and cash crops." data-fr="Toutes catégories de légumes, fruits séchés (ananas, mangues, oranges), et cultures de rente."></p></div>
+<div class="card"><h2 data-en="🚗 Car Rental" data-fr="🚗 Location de Voiture"></h2><p data-en="Rent a car in the USA, Togo, Ghana, Benin, and Ivory Coast." data-fr="Louez une voiture aux USA, au Togo, au Ghana, au Bénin et en Côte d'Ivoire."></p></div>
+<div class="card"><h2 data-en="🏠 Apartment Rental" data-fr="🏠 Location d'Appartements"></h2><p data-en="Apartments for short stay and long stay in the USA, Togo, Ghana, Benin, and Ivory Coast." data-fr="Appartements pour court séjour et long séjour aux USA, au Togo, au Ghana, au Bénin et en Côte d'Ivoire."></p></div>
+<div class="card"><h2 data-en="🌍 Import & Export" data-fr="🌍 Import & Export"></h2><p data-en="We help you import and export products between the USA and Africa." data-fr="Nous vous aidons à importer et exporter des produits entre les USA et l'Afrique."></p></div>
 </section>
-<footer>
-<p>WhatsApp: <a href="https://wa.me/13477066036">+1 347-706-6036</a><br>
-Email: <a href="mailto:gilleskomlan@yahoo.fr">gilleskomlan@yahoo.fr</a></p>
-<p>© 2026 TradeLink Global</p>
-</footer>
+<footer><p>TradeLink Global</p><p><a href="mailto:tradelinkglobal9@gmail.com">tradelinkglobal9@gmail.com</a></p></footer>
+<script>
+function setLang(l){document.documentElement.lang=l;localStorage.setItem('lang',l);document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[l]);}
+let saved=localStorage.getItem('lang');
+let auto=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+setLang(saved||auto);
+</script>
 </body>
 </html>
