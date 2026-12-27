@@ -7,13 +7,18 @@
 <title>TradeLink Global</title>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#111}
-header{background:#0a2540;color:white;padding:40px 20px;text-align:center}
-h1{margin:0;font-size:36px}
+header{background:#0a2540;color:white;padding:35px 20px;text-align:center}
+.logo{width:110px;height:110px;margin:auto;background:white;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0a2540;font-weight:bold}
+.logo span{font-size:42px;line-height:1}
+.logo small{color:#00a651;font-size:20px}
+h1{margin:15px 0 5px;font-size:36px}
 p{font-size:18px;line-height:1.5}
 .btn{display:inline-block;background:#00c853;color:white;padding:15px 30px;border-radius:8px;text-decoration:none;font-weight:bold;margin:10px 5px}
 .lang button{padding:8px 16px;margin:5px;border:0;border-radius:20px;font-weight:bold;cursor:pointer}
 section{padding:30px 20px;max-width:800px;margin:auto}
-.card{background:white;padding:20px;border-radius:12px;margin:15px 0}
+.card{background:white;border-radius:12px;margin:20px 0;overflow:hidden}
+.card img{width:100%;height:230px;object-fit:cover;display:block}
+.card div{padding:5px 20px 15px}
 footer{text-align:center;padding:25px;color:#444}
 a{color:#00a651}
 </style>
@@ -21,17 +26,18 @@ a{color:#00a651}
 <body>
 <header>
 <div class="lang"><button onclick="setLang('en')">EN</button><button onclick="setLang('fr')">FR</button></div>
+<div class="logo"><span>🌍</span><small>TLG</small></div>
 <h1>TradeLink Global</h1>
 <p data-en="Connecting buyers and sellers to do business worldwide." data-fr="Connecter les acheteurs et les vendeurs pour faire du business dans le monde entier."></p>
-<p data-en="USA • Togo • Ghana • Benin • Ivory Coast" data-fr="USA • Togo • Ghana • Bénin • Côte d'Ivoire"></p>
+<p>USA • Togo • Ghana • Benin • Ivory Coast</p>
 <a class="btn" href="https://wa.me/13477066036" data-en="Contact Us on WhatsApp" data-fr="Contactez-nous sur WhatsApp"></a>
 </header>
 <section>
-<div class="card"><h2 data-en="🤝 Buyers & Sellers Platform" data-fr="🤝 Plateforme Acheteurs & Vendeurs"></h2><p data-en="A platform where sellers and buyers meet and do business together." data-fr="Une plateforme où les vendeurs et les acheteurs se rencontrent et font du business ensemble."></p></div>
-<div class="card"><h2 data-en="📦 Buy & Sell in Large Quantities" data-fr="📦 Achat & Vente en Grande Quantité"></h2><p data-en="All categories of vegetables, dried fruits (pineapple, mangoes, oranges), and cash crops." data-fr="Toutes catégories de légumes, fruits séchés (ananas, mangues, oranges), et cultures de rente."></p></div>
-<div class="card"><h2 data-en="🚗 Car Rental" data-fr="🚗 Location de Voiture"></h2><p data-en="Rent a car in the USA, Togo, Ghana, Benin, and Ivory Coast." data-fr="Louez une voiture aux USA, au Togo, au Ghana, au Bénin et en Côte d'Ivoire."></p></div>
-<div class="card"><h2 data-en="🏠 Apartment Rental" data-fr="🏠 Location d'Appartements"></h2><p data-en="Apartments for short stay and long stay in the USA, Togo, Ghana, Benin, and Ivory Coast." data-fr="Appartements pour court séjour et long séjour aux USA, au Togo, au Ghana, au Bénin et en Côte d'Ivoire."></p></div>
-<div class="card"><h2 data-en="🌍 Import & Export" data-fr="🌍 Import & Export"></h2><p data-en="We help you import and export products between the USA and Africa." data-fr="Nous vous aidons à importer et exporter des produits entre les USA et l'Afrique."></p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1000"><div><h2 data-en="🤝 Buyers & Sellers Platform" data-fr="🤝 Plateforme Acheteurs & Vendeurs"></h2><p data-en="A platform where sellers and buyers meet and do business together." data-fr="Une plateforme où les vendeurs et les acheteurs se rencontrent et font du business ensemble."></p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000"><div><h2 data-en="📦 Buy & Sell in Large Quantities" data-fr="📦 Achat & Vente en Grande Quantité"></h2><p data-en="All categories of vegetables, dried fruits (pineapple, mangoes, oranges), and cash crops." data-fr="Toutes catégories de légumes, fruits séchés (ananas, mangues, oranges), et cultures de rente."></p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1000"><div><h2 data-en="🚗 Car Rental" data-fr="🚗 Location de Voiture"></h2><p data-en="Rent a car in the USA, Togo, Ghana, Benin, and Ivory Coast." data-fr="Louez une voiture aux USA, au Togo, au Ghana, au Bénin et en Côte d'Ivoire."></p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1000"><div><h2 data-en="🏠 Apartment Rental" data-fr="🏠 Location d'Appartements"></h2><p data-en="Apartments for short stay and long stay in the USA, Togo, Ghana, Benin, and Ivory Coast." data-fr="Appartements pour court séjour et long séjour aux USA, au Togo, au Ghana, au Bénin et en Côte d'Ivoire."></p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1000"><div><h2 data-en="🌍 Import & Export" data-fr="🌍 Import & Export"></h2><p data-en="We help you import and export products between the USA and Africa." data-fr="Nous vous aidons à importer et exporter des produits entre les USA et l'Afrique."></p></div></div>
 </section>
 <footer><p>TradeLink Global</p><p><a href="mailto:tradelinkglobal9@gmail.com">tradelinkglobal9@gmail.com</a></p></footer>
 <script>
