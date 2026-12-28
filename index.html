@@ -10,9 +10,9 @@ section{max-width:800px;margin:auto;padding:18px}
 .card{background:white;border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 1px 6px #ddd}
 .card img{width:100%;height:230px;object-fit:cover;border-radius:10px}
 input,select,textarea{width:100%;padding:14px;margin:7px 0 14px;border:1px solid #bbb;border-radius:8px;font-size:16px}
-label{font-weight:bold}.btn{display:block;width:100%;background:#0096ff;color:white;border:0;padding:15px;border-radius:8px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:10px}
+label{font-weight:bold}.btn{display:block;width:100%;background:#0096ff;color:white;border:0;padding:15px;border-radius:8px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none}
 .green{background:#00c853}.verified{color:#00a651;font-weight:bold}
-.avatar{width:65px;height:65px;border-radius:50%;background:#0a6ebd;color:white;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold}
+.avatar{width:65px;height:65px;border-radius:50%;background:#0a6ebd;color:white;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;flex-shrink:0}
 .profile{display:flex;gap:14px;align-items:center}
 nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;border-top:1px solid #ddd}
 nav button{flex:1;border:0;background:white;padding:10px 2px;font-size:13px}nav .active{color:#0096c7;font-weight:bold}
@@ -26,43 +26,37 @@ nav button{flex:1;border:0;background:white;padding:10px 2px;font-size:13px}nav 
 <div class="lang"><button onclick="setLang('en')">EN</button><button onclick="setLang('fr')">FR</button></div></header>
 
 <div id="home" class="page show">
-<div class="tabs"><button id="tabB" class="active" onclick="tab('buyer')">💲 Buyers</button><button id="tabS" onclick="tab('seller')">🛒 Sellers</button></div>
+<div class="tabs"><button id="tabB" onclick="tab('buyer')">💲 Buyers</button><button id="tabS" class="active" onclick="tab('seller')">🛒 Sellers</button></div>
 <section><input class="search" id="find" onkeyup="render()" placeholder="🔍 Find Buyers / Sellers / Products">
 <div id="list"></div></section></div>
 
 <div id="buyerReg" class="page"><section><div class="card">
 <h2>💲 Buyer Registration</h2><p>Registration FREE. Premium $15 / Gold $10 / Silver $7 / Africa 5,000 FCFA monthly to connect.</p>
-<label>Full Name*</label><input id="bname">
-<label>Company Name</label><input id="bcompany">
+<label>Full Name*</label><input id="bname"><label>Company Name</label><input id="bcompany">
 <label>Email*</label><input id="bemail" type="email">
 <label>Country*</label><select id="bcountry"><option>United States</option><option>Togo</option><option>Ghana</option><option>Benin</option><option>Ivory Coast</option><option>Other</option></select>
-<label>City</label><input id="bcity"><label>Phone Number*</label><input id="bphone">
-<label>Product You Want To Buy*</label><input id="bproduct" placeholder="Ex: Dried pineapple">
-<label>Quantity</label><input id="bqty" placeholder="Ex: 1 container">
+<label>City</label><input id="bcity"><label>Telephone Number*</label><input id="bphone">
+<label>Product You Want To Buy*</label><input id="bproduct"><label>Quantity</label><input id="bqty">
 <label>Profile Photo</label><input type="file" accept="image/*" onchange="readImg(event,'bimg')"><img id="bprev" style="width:100%;border-radius:10px">
 <label>About You / Buying Requirement</label><textarea id="bdesc" rows="4"></textarea>
 <label>Plan</label><select id="bplan"><option>Free</option><option>Premium - $15/month</option><option>Gold - $10/month</option><option>Silver - $7/month</option><option>Africa - 5000 FCFA/month</option></select>
-<button class="btn" onclick="register('buyer')">Register as Buyer</button>
-</div></section></div>
+<button class="btn" onclick="register('buyer')">Register as Buyer</button></div></section></div>
 
 <div id="sellerReg" class="page"><section><div class="card">
 <h2>🛒 Seller Registration</h2><p>Registration FREE. Premium $15 / Gold $10 / Silver $7 / Africa 5,000 FCFA monthly to connect.</p>
-<label>Full Name*</label><input id="sname">
-<label>Company Name*</label><input id="scompany">
+<label>Full Name*</label><input id="sname"><label>Company Name*</label><input id="scompany">
 <label>Email*</label><input id="semail" type="email">
 <label>Country*</label><select id="scountry"><option>Togo</option><option>United States</option><option>Ghana</option><option>Benin</option><option>Ivory Coast</option><option>Other</option></select>
-<label>City</label><input id="scity"><label>Phone Number*</label><input id="sphone">
+<label>City</label><input id="scity"><label>Telephone Number*</label><input id="sphone">
 <label>Profile Photo</label><input type="file" accept="image/*" onchange="readImg(event,'simg')"><img id="sprev" style="width:100%;border-radius:10px">
 <hr><h3>📸 Upload Your Product</h3>
-<label>Product Name*</label><input id="sproduct" placeholder="Ex: Dried Mango">
+<label>Product Name*</label><input id="sproduct">
 <label>Category</label><select id="scat"><option>Agriculture & Food</option><option>Scrap Materials</option><option>Construction Materials</option><option>Clothing & Jewelry</option><option>Car Rental Africa</option><option>Land & Houses</option><option>Other</option></select>
-<label>Price</label><input id="sprice" placeholder="Negotiable / 5000 FCFA / $20">
-<label>Quantity Available</label><input id="sqty">
+<label>Price</label><input id="sprice" placeholder="Negotiable"><label>Quantity Available</label><input id="sqty">
 <label>Product Photo*</label><input type="file" accept="image/*" onchange="readImg(event,'pimg')"><img id="pprev" style="width:100%;border-radius:10px">
 <label>Product Description</label><textarea id="sdesc" rows="4"></textarea>
 <label>Plan</label><select id="splan"><option>Free</option><option>Premium - $15/month</option><option>Gold - $10/month</option><option>Silver - $7/month</option><option>Africa - 5000 FCFA/month</option></select>
-<button class="btn green" onclick="register('seller')">Register as Seller & Publish Product</button>
-</div></section></div>
+<button class="btn green" onclick="register('seller')">Register as Seller & Publish Product</button></div></section></div>
 
 <div id="profile" class="page"><section><div id="profileBox"></div></section></div>
 
@@ -72,33 +66,38 @@ nav button{flex:1;border:0;background:white;padding:10px 2px;font-size:13px}nav 
 <button onclick="show('sellerReg',this)">🛒<br>Seller Register</button>
 </nav>
 <script>
-let mode='buyer',imgs={};
+let mode='seller',imgs={};
+let seed=[
+{type:'seller',name:'Komlan BESSAH',company:"Dreamer's City",email:'tradelinkglobal9@gmail.com',country:'Togo',city:'Lomé',phone:'+228 90 51 78 42',product:'Dried Pineapple',cat:'Agriculture & Food',price:'Negotiable',qty:'Wholesale / Large Quantity',desc:'Organic dried pineapple from Togo. Wholesale and export.',plan:'Premium',photo:'https://images.unsplash.com/photo-1589820296156-2454bb8a6ad1?w=800',pphoto:'https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?w=1000',date:'Registered Seller'},
+{type:'seller',name:'Komlan BESSAH',company:"Dreamer's City",email:'tradelinkglobal9@gmail.com',country:'Togo',city:'Lomé',phone:'+228 90 51 78 42',product:'Organic Pineapple',cat:'Agriculture & Food',price:'Negotiable',qty:'Wholesale / Large Quantity',desc:'Fresh organic pineapple from Togo.',plan:'Premium',photo:'https://images.unsplash.com/photo-1589820296156-2454bb8a6ad1?w=800',pphoto:'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=1000',date:'Registered Seller'},
+{type:'seller',name:'Komlan BESSAH',company:"Dreamer's City",email:'tradelinkglobal9@gmail.com',country:'Togo',city:'Lomé',phone:'+228 90 51 78 42',product:'Organic Mangoes',cat:'Agriculture & Food',price:'Negotiable',qty:'Wholesale / Large Quantity',desc:'Fresh organic mangoes and dried mangoes from Togo.',plan:'Premium',photo:'https://images.unsplash.com/photo-1589820296156-2454bb8a6ad1?w=800',pphoto:'https://images.unsplash.com/photo-1553279768-865429fa0078?w=1000',date:'Registered Seller'},
+{type:'seller',name:'Komlan BESSAH',company:"Dreamer's City",email:'tradelinkglobal9@gmail.com',country:'Togo',city:'Lomé',phone:'+228 90 51 78 42',product:'Fresh Fruits',cat:'Agriculture & Food',price:'Negotiable',qty:'Wholesale / Retail',desc:'All categories of fresh fruits and vegetables.',plan:'Premium',photo:'https://images.unsplash.com/photo-1589820296156-2454bb8a6ad1?w=800',pphoto:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000',date:'Registered Seller'},
+{type:'seller',name:'Komlan BESSAH',company:"Dreamer's City",email:'tradelinkglobal9@gmail.com',country:'Togo',city:'Lomé',phone:'+228 90 51 78 42',product:'Construction Materials',cat:'Construction Materials',price:'Negotiable',qty:'Wholesale & Retail',desc:'Cement, iron, roofing sheets, wood, sand, gravel, tiles and all construction materials.',plan:'Premium',photo:'https://images.unsplash.com/photo-1589820296156-2454bb8a6ad1?w=800',pphoto:'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1000',date:'Registered Seller'}
+];
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}window.scrollTo(0,0)}
 function tab(t){mode=t;tabB.classList.toggle('active',t=='buyer');tabS.classList.toggle('active',t=='seller');render()}
 function readImg(e,key){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{imgs[key]=r.result;document.getElementById(key=='bimg'?'bprev':key=='simg'?'sprev':'pprev').src=r.result};r.readAsDataURL(f)}
-function getData(){return JSON.parse(localStorage.getItem('tlg_users')||'[]')}
-function register(type){
-let u;
+function getData(){return JSON.parse(localStorage.getItem('tlg_users')||'[]').concat(seed)}
+function register(type){let u;
 if(type=='buyer'){if(!bname.value||!bemail.value||!bproduct.value)return alert('Fill Name, Email, Product');
 u={type,name:bname.value,company:bcompany.value,email:bemail.value,country:bcountry.value,city:bcity.value,phone:bphone.value,product:bproduct.value,qty:bqty.value,desc:bdesc.value,plan:bplan.value,photo:imgs.bimg||'',date:new Date().toLocaleDateString()};}
 else{if(!sname.value||!scompany.value||!semail.value||!sproduct.value)return alert('Fill Name, Company, Email, Product');
 u={type,name:sname.value,company:scompany.value,email:semail.value,country:scountry.value,city:scity.value,phone:sphone.value,product:sproduct.value,cat:scat.value,price:sprice.value,qty:sqty.value,desc:sdesc.value,plan:splan.value,photo:imgs.simg||'',pphoto:imgs.pimg||'',date:new Date().toLocaleDateString()};}
-let data=getData();data.unshift(u);try{localStorage.setItem('tlg_users',JSON.stringify(data))}catch(e){return alert('Photo too big. Use smaller photo.')}
-alert('Registration successful! Your profile is now on Home.');mode=type;tab(type);show('home',document.querySelector('nav button'));}
-function render(){
-let q=(find.value||'').toLowerCase(),data=getData().filter(u=>u.type==mode&&JSON.stringify(u).toLowerCase().includes(q));
+let data=JSON.parse(localStorage.getItem('tlg_users')||'[]');data.unshift(u);
+try{localStorage.setItem('tlg_users',JSON.stringify(data))}catch(e){return alert('Photo too big. Use smaller photo.')}
+alert('Registration successful!');mode=type;tab(type);show('home',document.querySelector('nav button'));}
+function render(){let q=(find.value||'').toLowerCase(),data=getData().filter(u=>u.type==mode&&JSON.stringify(u).toLowerCase().includes(q));
 list.innerHTML=data.length?'':'<div class="card"><p>No '+mode+' yet. Register first.</p></div>';
-data.forEach((u,i)=>{list.innerHTML+=`<div class="card" onclick="openProfile('${u.email}')">
+data.forEach(u=>{list.innerHTML+=`<div class="card" onclick="openProfile('${u.company}','${u.product}')">
 ${u.pphoto?`<img src="${u.pphoto}">`:''}
-<div class="profile"><div class="avatar">${(u.company||u.name)[0]}</div><div><b>${u.company||u.name}</b><br>${u.type=='buyer'?'Buyer':'Seller'} From ${u.country} ${u.city||''}<br><span class="verified">☑ ${u.plan}</span></div></div>
-<h3>${u.type=='buyer'?'Wanted: ':''}${u.product}</h3><p>${u.desc||''}<br>Quantity: ${u.qty||'Negotiable'}<br>Price: ${u.price||'Negotiable'}<br>${u.date}</p>
+<div class="profile"><div class="avatar">${(u.company||u.name)[0]}</div><div><b>${u.company||u.name}</b><br>${u.name}<br>${u.type=='buyer'?'Buyer':'Seller'} From ${u.city||''}, ${u.country}<br>📞 ${u.phone||''}<br><span class="verified">☑ VERIFIED ${u.plan}</span></div></div>
+<h3>${u.type=='buyer'?'Wanted: ':''}${u.product}</h3><p>${u.desc||''}<br>Quantity: ${u.qty||'Negotiable'}<br>Price: ${u.price||'Negotiable'}</p>
 <button class="btn">View Profile</button></div>`});}
-function openProfile(email){let u=getData().find(x=>x.email==email);if(!u)return;
+function openProfile(company,product){let all=getData().filter(x=>x.company==company);let u=all.find(x=>x.product==product)||all[0];if(!u)return;
 profileBox.innerHTML=`<div class="card">${u.photo?`<img src="${u.photo}">`:''}
-<div class="profile"><div class="avatar">${(u.company||u.name)[0]}</div><div><h2>${u.company||u.name}</h2><p>${u.name}<br>${u.type} • ${u.city||''}, ${u.country}<br><span class="verified">☑ ${u.plan} Member</span></p></div></div>
-${u.pphoto?`<img src="${u.pphoto}">`:''}<h3>${u.product}</h3><p>${u.desc||''}</p>
-<p><b>Price:</b> ${u.price||'Negotiable'}<br><b>Quantity:</b> ${u.qty||''}<br><b>Email:</b> ${u.email}<br><b>Phone:</b> ${u.phone}</p>
-<button class="btn" onclick="alert('Connect is for Premium / Gold / Silver members')">Connect / Inquire Now</button></div>`;
+<div class="profile"><div class="avatar">${(u.company||u.name)[0]}</div><div><h2>${u.company||u.name}</h2><p><b>${u.name}</b><br>${u.type} • ${u.city||''}, ${u.country}<br>📞 Telephone: <b>${u.phone||''}</b><br>✉️ ${u.email}<br><span class="verified">☑ VERIFIED ${u.plan} Member</span></p></div></div>
+<a class="btn green" href="tel:${u.phone.replace(/ /g,'')}">📞 Call ${u.phone}</a></div>
+<h2>Products by ${u.company}</h2>`+all.map(p=>`<div class="card">${p.pphoto?`<img src="${p.pphoto}">`:''}<h3>${p.product}</h3><p>${p.desc||''}</p><p><b>Category:</b> ${p.cat||''}<br><b>Price:</b> ${p.price||'Negotiable'}<br><b>Quantity:</b> ${p.qty||''}</p></div>`).join('');
 show('profile');}
 function setLang(l){localStorage.setItem('lang',l);document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[l])}
 setLang(localStorage.getItem('lang')||'en');render();
