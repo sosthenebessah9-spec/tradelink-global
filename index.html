@@ -1,92 +1,114 @@
 <!DOCTYPE html>
-<html lang="en" translate="no">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google" content="notranslate">
-<title>TradeLink Global</title>
+<html lang="en" translate="no"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate"><title>TradeLink Global</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#111}
-header{background:#0a2540;color:white;padding:35px 20px;text-align:center}
-.logo{width:110px;height:110px;margin:auto;background:white;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0a2540;font-weight:bold}
-.logo span{font-size:42px;line-height:1}.logo small{color:#00a651;font-size:20px}
-h1{margin:15px 0 5px;font-size:36px}p{font-size:18px;line-height:1.5}
-.btn{display:inline-block;background:#00c853;color:white;padding:15px 30px;border-radius:8px;text-decoration:none;font-weight:bold;margin:10px 5px;border:0;font-size:18px;cursor:pointer;width:100%}
-.lang button{padding:8px 16px;margin:5px;border:0;border-radius:20px;font-weight:bold;cursor:pointer}
-section{padding:30px 20px;max-width:800px;margin:auto}
-.card{background:white;border-radius:12px;margin:20px 0;overflow:hidden}
-.card img{width:100%;height:230px;object-fit:cover;display:block}
-.card div{padding:5px 20px 15px}
-footer{text-align:center;padding:25px;color:#444}a{color:#00a651}
-input,select,textarea{width:100%;padding:14px;margin:8px 0 15px;border:1px solid #ccc;border-radius:8px;font-size:17px;box-sizing:border-box}
-label{font-weight:bold}.price{background:#e8f5e9;padding:15px;border-radius:8px;margin:15px 0}
-.free{background:#fff3cd;color:#111;padding:15px;border-radius:8px;margin:15px auto;max-width:600px;font-weight:bold}
-</style>
-</head>
-<body>
-<header>
-<div class="lang"><button onclick="setLang('en')">EN</button><button onclick="setLang('fr')">FR</button></div>
-<div class="logo"><span>🌍</span><small>TLG</small></div>
-<h1>TradeLink Global</h1>
-<p data-en="Connecting buyers and sellers to do business worldwide." data-fr="Connecter les acheteurs et les vendeurs pour faire du business dans le monde entier."></p>
-<div class="free" data-en="Registration is FREE on platform. To connect with buyers and sellers, you need a paid subscription." data-fr="L'inscription est GRATUITE pour voir les vendeurs, les services et les produits. Pour être connecté aux acheteurs et vendeurs, il faut un abonnement payant."></div>
-<p>USA • Togo • Ghana • Benin • Ivory Coast</p>
-<a class="btn" style="width:auto" href="#cars" data-en="🚗 Rent a Car" data-fr="🚗 Louer une Voiture"></a>
-<a class="btn" style="width:auto" href="#sell" data-en="📸 Sell Your Product / Service" data-fr="📸 Vendez Votre Produit / Service"></a>
-<a class="btn" style="width:auto" href="#register" data-en="Register Now - FREE" data-fr="S'inscrire Maintenant - GRATUIT"></a>
-</header>
+*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f5f7fa;color:#111;padding-bottom:75px}
+header{background:white;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{color:#087f9c;font-weight:bold;font-size:22px}.logo small{display:block;color:#00a651;font-size:12px}
+.lang button{padding:7px 12px;border:0;border-radius:20px;font-weight:bold}
+.tabs{display:flex;background:white}.tabs button{flex:1;padding:14px;border:0;background:white;font-size:18px;font-weight:bold}
+.tabs .active{color:#0096c7;border-bottom:3px solid #0096c7}
+.search{padding:12px;background:white}.search input{width:100%;padding:13px;border:1px solid #0096c7;border-radius:8px;font-size:17px}
+section{padding:15px;max-width:850px;margin:auto}.row{display:flex;justify-content:space-between;align-items:center}
+.cards{display:flex;gap:12px;overflow-x:auto;padding:5px 0 15px}
+.card{min-width:180px;background:white;border-radius:12px;overflow:hidden;box-shadow:0 1px 5px #ddd}
+.card img{width:100%;height:150px;object-fit:cover}.card div{padding:10px}
+.big{background:white;border-radius:12px;padding:15px;margin:15px 0;box-shadow:0 1px 5px #ddd}
+.big img{width:100%;height:220px;object-fit:cover;border-radius:10px}
+.verified{color:#00a651;font-weight:bold;float:right}.price{color:#00a651;font-weight:bold}
+.btn{display:block;text-align:center;background:#0096ff;color:white;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold;border:0;width:100%;font-size:17px;margin-top:12px;cursor:pointer}
+.green{background:#00c853}.connect{background:white;color:#0096c7;border:1px solid #0096c7;padding:9px 16px;border-radius:8px;font-weight:bold}
+.member{display:flex;justify-content:space-between;align-items:center;background:white;padding:13px;border-bottom:1px solid #eee}
+.avatar{width:48px;height:48px;border-radius:50%;background:#0a6ebd;color:white;display:flex;align-items:center;justify-content:center;font-weight:bold}
+input,select,textarea{width:100%;padding:14px;margin:8px 0 14px;border:1px solid #bbb;border-radius:8px;font-size:16px}
+label{font-weight:bold}.community{background:white;padding:16px;border-bottom:1px solid #eee;font-size:18px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;border-top:1px solid #ddd;z-index:9}
+nav button{flex:1;border:0;background:white;padding:9px 2px;font-size:13px}nav .active{color:#0096c7;font-weight:bold}
+.page{display:none}.page.show{display:block}.chip{padding:8px 14px;border:0;border-radius:20px;margin:4px}.chip.on{background:#0096ff;color:white}
+</style></head><body>
+<header><div class="logo">🌍 TradeLink Global<small>find • connect • trade</small></div>
+<div class="lang"><button onclick="setLang('en')">EN</button><button onclick="setLang('fr')">FR</button></div></header>
+
+<div id="home" class="page show">
+<div class="tabs"><button id="tabB" class="active" onclick="tab('buyers')">💲 Buyers</button><button id="tabS" onclick="tab('suppliers')">🛒 Suppliers</button></div>
+<div class="search"><input id="find" onkeyup="filter()" placeholder="🔍 Find Buyers / Suppliers"></div>
 <section>
-<div class="card"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1000"><div><h2 data-en="🤝 Buyers & Sellers Platform" data-fr="🤝 Plateforme Acheteurs & Vendeurs"></h2><p data-en="A platform where sellers and buyers meet and do business together." data-fr="Une plateforme où les vendeurs et les acheteurs se rencontrent et font du business ensemble."></p></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000"><div><h2 data-en="📦 Buy & Sell in Large Quantities" data-fr="📦 Achat & Vente en Grande Quantité"></h2><p data-en="All categories of vegetables, dried fruits (pineapple, mangoes, oranges), and cash crops." data-fr="Toutes catégories de légumes, fruits séchés (ananas, mangues, oranges), et cultures de rente."></p></div></div>
-<h2 id="cars" style="text-align:center" data-en="🚗 Car Rental - Lomé, Togo" data-fr="🚗 Location de Voitures - Lomé, Togo"></h2>
-<div class="card"><img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=1000"><div><h3>FORD ESCAPE 2013</h3><p>📍 Lomé - Sanguéra, Togo</p><div class="price"><p><b>1 - 3 <span data-en="days" data-fr="jours"></span> : 30,000 FCFA / <span data-en="day" data-fr="jour"></span></b></p><p><b>3+ <span data-en="days" data-fr="jours"></span> : 25,000 FCFA / <span data-en="day" data-fr="jour"></span></b></p></div><a class="btn" style="width:auto" href="https://wa.me/13477066036?text=Hello,%20I%20want%20to%20rent%20FORD%20ESCAPE%202013%20in%20Lome%20Togo" data-en="Rent on WhatsApp" data-fr="Louer sur WhatsApp"></a></div><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000"><div><p><b>Lomé - Sanguéra, Togo 🇹🇬</b></p></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=1000"><div><h3>TOYOTA COROLLA</h3><p>📍 Lomé, Togo</p><div class="price"><p><b data-en="Price: Ask on WhatsApp" data-fr="Prix : Demander sur WhatsApp"></b></p></div><a class="btn" style="width:auto" href="https://wa.me/13477066036?text=Hello,%20I%20want%20to%20rent%20TOYOTA%20COROLLA%20in%20Lome%20Togo" data-en="Rent on WhatsApp" data-fr="Louer sur WhatsApp"></a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1000"><div><h3>TOYOTA RAV4</h3><p>📍 Lomé, Togo</p><div class="price"><p><b data-en="Price: Ask on WhatsApp" data-fr="Prix : Demander sur WhatsApp"></b></p></div><a class="btn" style="width:auto" href="https://wa.me/13477066036?text=Hello,%20I%20want%20to%20rent%20TOYOTA%20RAV4%20in%20Lome%20Togo" data-en="Rent on WhatsApp" data-fr="Louer sur WhatsApp"></a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1000"><div><h3>TOYOTA HIGHLANDER</h3><p>📍 Lomé, Togo</p><div class="price"><p><b data-en="Price: Ask on WhatsApp" data-fr="Prix : Demander sur WhatsApp"></b></p></div><a class="btn" style="width:auto" href="https://wa.me/13477066036?text=Hello,%20I%20want%20to%20rent%20TOYOTA%20HIGHLANDER%20in%20Lome%20Togo" data-en="Rent on WhatsApp" data-fr="Louer sur WhatsApp"></a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=1000"><div><h3>HYUNDAI TUCSON</h3><p>📍 Lomé, Togo</p><div class="price"><p><b data-en="Price: Ask on WhatsApp" data-fr="Prix : Demander sur WhatsApp"></b></p></div><a class="btn" style="width:auto" href="https://wa.me/13477066036?text=Hello,%20I%20want%20to%20rent%20HYUNDAI%20TUCSON%20in%20Lome%20Togo" data-en="Rent on WhatsApp" data-fr="Louer sur WhatsApp"></a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1000"><div><h3>KIA SORENTO</h3><p>📍 Lomé, Togo</p><div class="price"><p><b data-en="Price: Ask on WhatsApp" data-fr="Prix : Demander sur WhatsApp"></b></p></div><a class="btn" style="width:auto" href="https://wa.me/13477066036?text=Hello,%20I%20want%20to%20rent%20KIA%20SORENTO%20in%20Lome%20Togo" data-en="Rent on WhatsApp" data-fr="Louer sur WhatsApp"></a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1000"><div><h2 data-en="🏠 Apartment Rental" data-fr="🏠 Location d'Appartements"></h2><p data-en="Apartments for short stay and long stay in the USA, Togo, Ghana, Benin, and Ivory Coast." data-fr="Appartements pour court séjour et long séjour aux USA, au Togo, au Ghana, au Bénin et en Côte d'Ivoire."></p></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1000"><div><h2 data-en="🌍 Import & Export" data-fr="🌍 Import & Export"></h2><p data-en="We help you import and export products between the USA and Africa." data-fr="Nous vous aidons à importer et exporter des produits entre les USA et l'Afrique."></p></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15f?w=1000"><div><h2 data-en="♻️ Scrap Materials - Wholesale & Retail" data-fr="♻️ Ferraille / Scrap Materials - En Gros et en Détail"></h2><p data-en="Buy and sell scrap metal, iron, aluminum, copper and recycling materials. Wholesale and retail." data-fr="Achat et vente de ferraille, fer, aluminium, cuivre et matériaux de récupération. En gros et en détail."></p><a class="btn" style="width:auto" href="https://wa.me/13477066036?text=Hello,%20Scrap%20Materials%20Wholesale%20Retail" data-en="Contact on WhatsApp" data-fr="Contacter sur WhatsApp"></a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1000"><div><h2 data-en="🏗️ Construction Materials - Wholesale & Retail" data-fr="🏗️ Matériaux de Construction - En Gros et en Détail"></h2><p data-en="Cement, iron, roofing sheets, wood, sand, gravel, tiles and all construction materials. Wholesale and retail." data-fr="Ciment, fer, tôles, bois, sable, gravier, carreaux et tous matériaux de construction. En gros et en détail."></p><a class="btn" style="width:auto" href="https://wa.me/13477066036?text=Hello,%20Construction%20Materials%20Wholesale%20Retail" data-en="Contact on WhatsApp" data-fr="Contacter sur WhatsApp"></a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1000"><div><h2 data-en="🏡 Land & Houses for Sale" data-fr="🏡 Vente de Terrains / Maisons"></h2><p data-en="Buy and sell land and houses in Togo, Ghana, Benin, Ivory Coast and USA." data-fr="Achetez et vendez des terrains et des maisons au Togo, Ghana, Bénin, Côte d'Ivoire et aux USA."></p><a class="btn" style="width:auto" href="https://wa.me/13477066036?text=Hello,%20Land%20and%20Houses%20for%20Sale" data-en="Contact on WhatsApp" data-fr="Contacter sur WhatsApp"></a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1000"><div><h2 data-en="✈️ Flight Tickets / Travel" data-fr="✈️ Billet d'Avion / Voyage"></h2><p data-en="We help you find flight tickets USA - Africa and worldwide." data-fr="Nous vous aidons à trouver des billets d'avion USA - Afrique et dans le monde entier."></p><a class="btn" style="width:auto" href="https://wa.me/13477066036?text=Hello,%20Flight%20Tickets" data-en="Contact on WhatsApp" data-fr="Contacter sur WhatsApp"></a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1000"><div><h2 data-en="📦 Parcel Shipping USA ↔ Africa" data-fr="📦 Envoi de Colis USA ↔ Afrique"></h2><p data-en="Send parcels and goods between USA and Africa safely." data-fr="Envoyez des colis et des marchandises entre les USA et l'Afrique en sécurité."></p><a class="btn" style="width:auto" href="https://wa.me/13477066036?text=Hello,%20Parcel%20Shipping%20USA%20Africa" data-en="Contact on WhatsApp" data-fr="Contacter sur WhatsApp"></a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1000"><div><h2 data-en="💰 Money Transfer" data-fr="💰 Transfert d'Argent"></h2><p data-en="Fast and secure money transfer between USA and Africa." data-fr="Transfert d'argent rapide et sécurisé entre les USA et l'Afrique."></p><a class="btn" style="width:auto" href="https://wa.me/13477066036?text=Hello,%20Money%20Transfer" data-en="Contact on WhatsApp" data-fr="Contacter sur WhatsApp"></a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=1000"><div><h2 data-en="🛂 Visa / Documents" data-fr="🛂 Visa / Documents"></h2><p data-en="Help with visa, travel documents and administrative papers." data-fr="Aide pour visa, documents de voyage et papiers administratifs."></p><a class="btn" style="width:auto" href="https://wa.me/13477066036?text=Hello,%20Visa%20Documents" data-en="Contact on WhatsApp" data-fr="Contacter sur WhatsApp"></a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1000"><div><h2 data-en="⭐ Other Services" data-fr="⭐ Autres Services"></h2><p data-en="Business help, consulting and other services. Contact us on WhatsApp." data-fr="Aide business, conseils et autres services. Contactez-nous sur WhatsApp."></p><a class="btn" style="width:auto" href="https://wa.me/13477066036?text=Hello,%20Other%20Services" data-en="Contact on WhatsApp" data-fr="Contacter sur WhatsApp"></a></div></div>
-<div class="card" id="sell"><img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=1000"><div>
-<h2 data-en="📸 Sellers: Publish Your Product / Service with Image" data-fr="📸 Vendeurs : Publiez Votre Produit / Service avec Image"></h2>
-<p data-en="Fill this form, then send your product/service image on WhatsApp. We will publish it on TradeLink Global." data-fr="Remplissez ce formulaire, puis envoyez l'image de votre produit/service sur WhatsApp. Nous allons le publier sur TradeLink Global."></p>
-<label>Seller Name / Nom du Vendeur</label><input id="sname">
-<label>Product / Service Name - Nom du Produit / Service</label><input id="sproduct">
-<label>Category / Catégorie</label><select id="scat"><option>Product / Produit</option><option>Service</option><option>Car / Voiture</option><option>Apartment / Appartement</option><option>Land / House - Terrain / Maison</option><option>Scrap Materials / Ferraille</option><option>Construction Materials / Matériaux de Construction</option><option>Vegetables / Légumes</option><option>Dried Fruits / Fruits Séchés</option><option>Other / Autre</option></select>
-<label>Price / Prix</label><input id="sprice" placeholder="Ex: 5000 FCFA / $20">
-<label>Country / City - Pays / Ville</label><input id="scity">
-<label>Your WhatsApp Number</label><input id="swhats">
-<label>Description</label><textarea id="sdesc"></textarea>
-<div class="price"><p data-en="📸 After clicking, please attach and send your image/photo on WhatsApp." data-fr="📸 Après avoir cliqué, veuillez joindre et envoyer votre image/photo sur WhatsApp."></p></div>
-<button class="btn" onclick="sell()" data-en="Publish on WhatsApp with Image" data-fr="Publier sur WhatsApp avec Image"></button>
-</div></div>
-<div class="card" id="register"><div>
-<h2 data-en="📝 Register - Buyers & Sellers" data-fr="📝 Inscription - Acheteurs & Vendeurs"></h2>
-<p data-en="Registration is FREE on platform. To connect with buyers and sellers, you need a paid subscription." data-fr="L'inscription est GRATUITE pour voir les vendeurs, les services et les produits. Pour être connecté aux acheteurs et vendeurs, il faut un abonnement payant."></p>
-<div class="price"><p><b>USA, Europe, Asia, Australia, North America, South America</b><br>Premium: $15 / Monthly<br>Gold: $10 / Monthly<br>Silver: $7 / Monthly</p><p><b>African Countries / Pays Africains</b><br>5000 FCFA / Monthly</p></div>
-<label>Full Name / Nom Complet</label><input id="name">
-<label>I am / Je suis</label><select id="type"><option>Buyer / Acheteur</option><option>Seller / Vendeur</option><option>Buyer & Seller / Acheteur & Vendeur</option></select>
-<label>Country / Pays</label><input id="country">
-<label>WhatsApp Number</label><input id="whats">
-<label>Plan / Formule</label><select id="plan"><option>Free Registration / Inscription Gratuite</option><option>Premium - $15 Monthly</option><option>Gold - $10 Monthly</option><option>Silver - $7 Monthly</option><option>Africa - 5000 FCFA Monthly</option></select>
-<label>Product to Buy / Sell - Produit à Acheter / Vendre</label><textarea id="product"></textarea>
-<button class="btn" onclick="register()" data-en="Register on WhatsApp" data-fr="S'inscrire sur WhatsApp"></button>
-</div></div>
-</section>
-<footer><p>TradeLink Global</p><p><a href="mailto:tradelinkglobal9@gmail.com">tradelinkglobal9@gmail.com</a></p></footer>
+<div class="row"><h2 data-en="Agriculture & Food Products Suppliers" data-fr="Fournisseurs Agriculture & Alimentation"></h2><a href="#communities" onclick="show('communities')">See More</a></div>
+<div class="cards searchable">
+<div class="card"><img src="https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?w=600"><div><b>Dried Pineapple</b><br>⭐⭐⭐⭐⭐ (4.9)<br>Togo <span class="price">Negotiable</span></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=600"><div><b>Dried Mango</b><br>⭐⭐⭐⭐⭐ (4.8)<br>Ghana <span class="price">Negotiable</span></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600"><div><b>Vegetables Wholesale</b><br>⭐⭐⭐⭐⭐ (4.7)<br>Benin <span class="price">Negotiable</span></div></div>
+</div>
+<h2 data-en="Agriculture & Food Products Buyers" data-fr="Acheteurs Agriculture & Alimentation"></h2>
+<div class="big searchable"><span class="verified">☑ VERIFIED</span><b style="color:#087f9c">Wanted: Dried Fruits</b><p><b>Buyer From United States</b><br>We are looking for dried pineapple, mango and orange in large quantity.<br>Quantity: 1 Twenty-Foot Container<br>Price: Negotiable</p><button class="btn" onclick="show('messages')" data-en="Inquire Now" data-fr="Demander Maintenant"></button></div>
+<div class="big searchable"><span class="verified">☑ VERIFIED</span><b style="color:#087f9c">Wanted: Scrap Metal</b><p><b>Buyer From United Kingdom</b><br>We are looking for copper scrap and iron scrap from reliable sellers.<br>Quantity: 1 Twenty-Foot Container<br>Price: Negotiable</p><button class="btn" onclick="show('messages')">Inquire Now</button></div>
+<div class="row"><h2 data-en="Clothing, Apparel & Jewelry Suppliers" data-fr="Fournisseurs Vêtements & Bijoux"></h2><a href="#" onclick="show('communities');return false">See More</a></div>
+<div class="cards searchable">
+<div class="card"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"><div><b>Men's T-Shirt</b><br>USA <span class="price">Negotiable</span></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600"><div><b>Fashion Jewelry</b><br>Togo <span class="price">Negotiable</span></div></div>
+</div>
+
+<h2 id="cars">🚗 Car Rental - Lomé, Togo, Africa</h2>
+<div class="big"><img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=1000"><h3>FORD ESCAPE 2013</h3><p>📍 Lomé - Sanguéra, Togo<br><b>1-3 days: 30,000 FCFA/day<br>3+ days: 25,000 FCFA/day</b></p><a class="btn green" href="https://wa.me/13477066036?text=Hello,%20I%20want%20to%20rent%20FORD%20ESCAPE%202013%20in%20Lome%20Togo">Rent on WhatsApp</a></div>
+<div class="big"><img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=1000"><h3>TOYOTA COROLLA / RAV4 / HIGHLANDER</h3><p>📍 Lomé, Togo<br><b>Price: Ask on WhatsApp</b></p><a class="btn green" href="https://wa.me/13477066036?text=Hello,%20I%20want%20to%20rent%20a%20car%20in%20Lome%20Togo">Rent on WhatsApp</a></div>
+
+<div class="big"><h2>📱 Phone Activation & Bill Pay - USA</h2><p>Boost Mobile • Metro • Cricket • Simple Mobile • Ultra Mobile<br>Pay phone, light, water, internet bills.</p></div>
+<div class="big"><h2>♻️ Scrap Materials & 🏗️ Construction Materials</h2><p>Wholesale & Retail: iron, aluminum, copper, cement, roofing sheets, wood, tiles.</p></div>
+<div class="big"><h2>⭐ Membership</h2><p><b>Premium:</b> $15/month<br><b>Gold:</b> $10/month<br><b>Silver:</b> $7/month<br><b>Africa:</b> 5,000 FCFA/month<br>Registration FREE to see buyers & suppliers.</p></div>
+</section></div>
+
+<div id="buy" class="page"><section>
+<h2 style="color:#0096c7">Post Your Buy Requirement</h2><p>Fill out the requirement details below to request quotes.</p>
+<label>Product you want to buy*</label><input id="bp">
+<label>Name*</label><input id="bn"><label>Email*</label><input id="be" type="email">
+<label>Country*</label><select id="bc"><option>United States</option><option>Togo</option><option>Ghana</option><option>Benin</option><option>Ivory Coast</option><option>Other</option></select>
+<label>Phone Number*</label><input id="bphone">
+<label>Quantity</label><input id="bq" placeholder="Ex: 1 container / 100 tons">
+<label>Buying Requirement*</label><textarea id="bd" rows="4"></textarea>
+<button class="btn" onclick="submitForm('Buy Requirement')">Submit</button>
+<p>🛒 Your buyleads</p></section></div>
+
+<div id="sell" class="page"><section>
+<h2 style="color:#0096c7">Add Your Product / Service</h2><p>Publish your product with image for buyers.</p>
+<label>Product / Service Name*</label><input id="sp">
+<label>Category</label><select id="sc"><option>Agriculture & Food</option><option>Scrap</option><option>Construction Materials</option><option>Clothing & Jewelry</option><option>Car Rental Africa</option><option>Phone Activation & Bill Pay</option><option>Land & Houses</option><option>Other</option></select>
+<label>Price</label><input id="spr" placeholder="Negotiable / $ / FCFA">
+<label>Country / City</label><input id="scity"><label>Name*</label><input id="sn"><label>Email*</label><input id="se" type="email">
+<label>Product Image</label><input type="file" accept="image/*" onchange="preview(event)"><img id="prev" style="width:100%;border-radius:10px">
+<label>Description</label><textarea id="sd" rows="4"></textarea>
+<button class="btn" onclick="submitForm('Sell Product')">Submit</button></section></div>
+
+<div id="messages" class="page"><section>
+<h2>Messages</h2><input placeholder="🔍 Search messages"><p style="text-align:center;padding:50px">No data available</p>
+<h2>Invites</h2><button class="chip on">Received</button><button class="chip">Sent</button><button class="chip">Spam</button><br>
+<button class="chip on">Top rated</button><button class="chip on">Verified</button><button class="chip">Premium</button><button class="chip">Countries</button>
+<p style="text-align:center;padding:30px">No data available</p>
+<h2>Online Now</h2><input placeholder="🔍 Search online members">
+<button class="chip">Buyers</button><button class="chip">Suppliers</button>
+<div id="members"></div></section></div>
+
+<div id="communities" class="page"><section><h2>All Communities</h2><div id="comms"></div></section></div>
+
+<nav>
+<button class="active" onclick="show('home',this)">🏠<br>Home</button>
+<button onclick="show('buy',this)">🛒<br>Buy</button>
+<button onclick="show('sell',this)">💲<br>Sell</button>
+<button onclick="show('messages',this)">💬<br>Messages</button>
+<button onclick="show('communities',this)">👥<br>Communities</button>
+</nav>
 <script>
-function setLang(l){document.documentElement.lang=l;localStorage.setItem('lang',l);document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[l]);}
-setLang(localStorage.getItem('lang')||((navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en'));
-function register(){let msg="Hello TradeLink Global, I want to register.%0AName: "+name.value+"%0AType: "+type.value+"%0ACountry: "+country.value+"%0AWhatsApp: "+whats.value+"%0APlan: "+plan.value+"%0AProduct: "+product.value;window.open("https://wa.me/13477066036?text="+msg);}
-function sell(){let msg="Hello TradeLink Global, I am a seller. I want to publish my product/service with image.%0ASeller: "+sname.value+"%0AProduct/Service: "+sproduct.value+"%0ACategory: "+scat.value+"%0APrice: "+sprice.value+"%0ACountry/City: "+scity.value+"%0AMy WhatsApp: "+swhats.value+"%0ADescription: "+sdesc.value+"%0A%0AI will now send my image/photo here.";window.open("https://wa.me/13477066036?text="+msg);}
-</script>
-</body>
-</html>
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
+function tab(t){tabB.classList.toggle('active',t=='buyers');tabS.classList.toggle('active',t=='suppliers');find.placeholder=t=='buyers'?'🔍 Find Buyers':'🔍 Find Suppliers'}
+function filter(){let q=find.value.toLowerCase();document.querySelectorAll('.searchable').forEach(e=>e.style.display=e.innerText.toLowerCase().includes(q)?'':'none')}
+function preview(e){prev.src=URL.createObjectURL(e.target.files[0])}
+function submitForm(type){alert(type+' received. TradeLink Global will contact you by email.');}
+function connect(name){let m=prompt('Please type your detailed introductory message to '+name+' (10 to 2000 characters)');if(m&&m.length>=10)alert('Message sent to '+name);else if(m)alert('Message too short')}
+let members=[['TradeLink Supplier','Supplier From Togo'],['Africa Foods','Supplier From Ghana'],['USA Buyer','Buyer From United States'],['Scrap Recycling','Supplier From Benin'],['Construction Pro','Supplier From Ivory Coast']];
+membersEl=document.getElementById('members');
+members.forEach(m=>membersEl.innerHTML+='<div class="member"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">'+m[0][0]+'</div><div><b>'+m[0]+'</b><br>'+m[1]+' 🟢</div></div><button class="connect" onclick="connect(\''+m[0]+'\')">Connect</button></div>');
+let comms=['🌾 Agricultural Products & Commodities','🚗 Automobile Components & Parts','⚡ Electrical & Electronic Products','🍎 Food Products, Dairy, Fish & Meat','🛋️ Furniture & Home Decor','💄 Health Care and Cosmetics','🌿 Herbal Products','🧪 Industrial Chemicals','🏭 Industrial Raw Material','💎 Jewelry & Handicrafts','🧳 Leather Products','🛠️ Machinery and Machine Tools','🛢️ Petroleum Products','♻️ Scrap','🏗️ Construction Materials','👕 Textile, Garments, Fashion & Footwear','📄 Paper Products, Packaging, Stationary'];
+comms.forEach(c=>document.getElementById('comms').innerHTML+='<div class="community">'+c+'<br><small>✉️ Posts</small></div>');
+function setLang(l){localStorage.setItem('lang',l);document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[l])}
+setLang(localStorage.getItem('lang')||'en');
+</script></body></html>
