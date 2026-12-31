@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" translate="no"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="google" content="notranslate"><title>TradeLink Global - Buyers, Suppliers, Rentals & Cleaning</title>
+<meta name="google" content="notranslate"><title>TradeLink Global</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f2f4f7;color:#222;padding-bottom:82px}
 header{background:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5;box-shadow:0 1px 5px #ddd}
@@ -10,6 +10,7 @@ header{background:#fff;padding:14px 16px;display:flex;align-items:center;gap:10p
 .join{background:#f26522;color:#fff;border:0;padding:10px 13px;border-radius:4px;font-weight:bold}
 .menu{background:#073b7a;display:flex;overflow:auto}.menu button{flex:1;background:none;border:0;color:#fff;padding:13px 8px;font-weight:bold;white-space:nowrap}
 .hero{background:#e8f0fa;padding:22px 16px}.hero h1{color:#073b7a;margin:0 0 6px;font-size:26px}.hero p{margin:0}
+.scam{background:#fff3cd;border:2px solid #f0ad00;margin:16px;padding:14px;color:#5c4300}.scam b{color:#b00020}
 .searchbox{display:flex;margin:16px;background:#fff;border:2px solid #073b7a}.searchbox input{flex:1;border:0;padding:14px;font-size:16px;min-width:0}.searchbox button{background:#f26522;color:#fff;border:0;padding:0 18px;font-weight:bold}
 .cats{display:flex;gap:8px;overflow:auto;padding:0 16px 6px}.cats button{background:#fff;border:1px solid #ccc;border-radius:20px;padding:9px 13px;white-space:nowrap}
 section{max-width:900px;margin:auto;padding:10px 16px 18px}h2.title{color:#073b7a}
@@ -17,7 +18,7 @@ section{max-width:900px;margin:auto;padding:10px 16px 18px}h2.title{color:#073b7
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid div{background:#f7f8fa;border:1px solid #e3e3e3;padding:8px}.grid img{width:100%;height:130px;object-fit:cover}
 input,select,textarea{width:100%;padding:14px;margin:7px 0 14px;border:1px solid #bbb;font-size:16px}label{font-weight:bold}
 .btn{display:block;width:100%;background:#f26522;color:#fff;border:0;padding:15px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none}
-.green{background:#078a3d}.wa{background:#25D366}.blue{background:#073b7a}.verified{color:#078a3d;font-weight:bold}
+.green{background:#078a3d}.wa{background:#25D366}.blue{background:#073b7a}.red{background:#b00020}.verified{color:#078a3d;font-weight:bold}
 .tag{background:#eaf7ee;color:#078a3d;padding:3px 8px;font-size:13px;font-weight:bold}.tag2{background:#fff1e6;color:#c24e00;padding:3px 8px;font-size:13px;font-weight:bold}
 .avatar{width:62px;height:62px;border-radius:50%;background:#073b7a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;flex-shrink:0}
 .profile{display:flex;gap:14px;align-items:center}
@@ -25,91 +26,99 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-t
 nav button{flex:1;border:0;background:#fff;padding:10px 1px;font-size:11px}nav .active{color:#f26522;font-weight:bold}
 .page{display:none}.page.show{display:block}
 .tabs{display:flex;background:#fff;margin:16px 16px 0;border:1px solid #ddd}.tabs button{flex:1;padding:15px;border:0;background:#fff;font-size:15px;font-weight:bold}
-.tabs .active{background:#073b7a;color:#fff}
-footer{background:#073b7a;color:#fff;text-align:center;padding:22px 14px}
+.tabs .active{background:#073b7a;color:#fff}footer{background:#073b7a;color:#fff;text-align:center;padding:22px 14px}
 </style></head><body>
 <header><div class="logo">TradeLink<span>Global</span><small>Buyers, Suppliers, Rentals & Cleaning</small></div>
 <div class="lang"><button onclick="setLang('en')">EN</button> <button onclick="setLang('fr')">FR</button></div>
 <button class="join" onclick="show('sellerReg')">Join Free</button></header>
-<div class="menu"><button onclick="show('home');tab('buyer')">Buy Leads</button><button onclick="show('home');tab('seller')">Suppliers</button><button onclick="show('rentals')">🚗 Car Rental</button><button onclick="show('cleaning')">🧹 Cleaning</button><button onclick="show('buyerReg')">Post Requirement</button></div>
+<div class="menu"><button onclick="show('home');tab('buyer')">Buy Leads</button><button onclick="show('home');tab('seller')">Suppliers</button><button onclick="show('rentals')">🚗 Rental</button><button onclick="show('cleaning')">🧹 Cleaning</button><button onclick="show('myprofile')">👤 Profile</button></div>
 
 <div id="home" class="page show">
 <div class="hero"><h1>Connecting Buyers & Suppliers Worldwide</h1><p>Find buyers, suppliers, products, cars for rent and cleaning contracts. Registration is FREE.</p></div>
+<div class="scam">⚠️ <b>SCAM WARNING:</b> Never send money before you see the product, car, office or person. TradeLink Global does <b>NOT</b> receive money for buyers or sellers. If price is too cheap, be careful.
+<a class="btn red" target="_blank" href="https://wa.me/22890517842?text=Hello%20TradeLink%20Global%2C%20I%20want%20to%20report%20a%20scam.%20Name%2Fnumber%3A%20">🚨 Report Scam on WhatsApp</a></div>
 <div class="searchbox"><input id="find" onkeyup="render()" placeholder="Search product, buyer or supplier..."><button onclick="render()">SEARCH</button></div>
-<div class="cats"><button onclick="cat('')">All Categories</button><button onclick="cat('Pineapple')">Pineapple</button><button onclick="cat('Mango')">Mangoes</button><button onclick="cat('Construction')">Construction</button><button onclick="show('rentals')">🚗 Car Rental</button><button onclick="show('cleaning')">🧹 Cleaning Contract</button></div>
+<div class="cats"><button onclick="cat('')">All</button><button onclick="cat('Pineapple')">Pineapple</button><button onclick="cat('Mango')">Mangoes</button><button onclick="cat('Construction')">Construction</button><button onclick="show('rentals')">🚗 Car Rental</button><button onclick="show('cleaning')">🧹 Cleaning</button></div>
 <div class="tabs"><button id="tabB" onclick="tab('buyer')">Buyers / Buy Leads</button><button id="tabS" class="active" onclick="tab('seller')">Sellers / Suppliers</button></div>
 <section><h2 class="title" id="listTitle">Featured Suppliers</h2><div id="list"></div></section>
-<footer>© 2026 TradeLink Global</footer></div>
+<footer>© 2026 TradeLink Global<br>We connect people. We are not the seller, buyer, or shipper.</footer></div>
+
+<div id="myprofile" class="page"><section>
+<h2 class="title">👤 My Profile</h2>
+<div class="card"><div class="profile"><div class="avatar">T</div><div>
+<h2 style="margin:0;color:#073b7a">TradeLink Global</h2>
+<p><b>Admin: Komlan BESSAH</b><br>Dreamer's City • Lomé, Togo<br>📞 +228 90 51 78 42<br>✉️ tradelinkglobal9@gmail.com<br><span class="verified">☑ VERIFIED Premium</span></p></div></div>
+<a class="btn wa" target="_blank" href="https://wa.me/22890517842?text=Hello%20TradeLink%20Global">💬 WhatsApp Admin</a>
+<a class="btn blue" href="mailto:tradelinkglobal9@gmail.com">✉️ Email Admin</a></div>
+<div class="scam" style="margin:0 0 16px">⚠️ <b>Protect yourself from scam:</b><br>
+1. Never pay in advance to a stranger.<br>2. Meet in a public place / visit office first.<br>
+3. Check car papers before renting.<br>4. For cleaning contract, visit office and sign paper first.<br>
+5. TradeLink Global never asks for your bank password or code.
+<a class="btn red" target="_blank" href="https://wa.me/22890517842?text=Hello%20TradeLink%20Global%2C%20I%20want%20to%20report%20a%20scam.%20Name%2Fnumber%3A%20">🚨 Report Scam</a></div>
+<h2 class="title">My Posts on This Phone</h2><div id="myPosts"></div>
+</section></div>
 
 <div id="cleaning" class="page">
-<div class="hero"><h1>🧹 Cleaning Services & Contracts</h1><p>Offices post their cleaning need. Cleaning businesses contact them on WhatsApp to get the contract.</p></div>
+<div class="hero"><h1>🧹 Cleaning Services & Contracts</h1><p>Offices post cleaning need. Cleaning businesses contact them on WhatsApp.</p></div>
+<div class="scam">⚠️ <b>SCAM WARNING:</b> Visit the office first. Never pay money to get a cleaning contract.
+<a class="btn red" target="_blank" href="https://wa.me/22890517842?text=Report%20scam%20cleaning%3A%20">🚨 Report Scam</a></div>
 <div class="searchbox"><input id="cfind" onkeyup="renderCleaning()" placeholder="Search office, cleaning company, city..."><button onclick="renderCleaning()">SEARCH</button></div>
-<div class="cats"><button onclick="ccat('')">All</button><button onclick="ccat('Office')">🏢 Office Cleaning</button><button onclick="ccat('House')">🏠 House Cleaning</button><button onclick="ccat('Hotel')">Hotel</button><button onclick="ccat('School')">School</button><button onclick="ccat('Daily')">Daily</button><button onclick="ccat('Monthly Contract')">Monthly Contract</button></div>
-<section>
-<h2 class="title">🏢 Offices Looking for Cleaning</h2><div id="jobList"></div>
+<section><h2 class="title">🏢 Offices Looking for Cleaning</h2><div id="jobList"></div>
 <h2 class="title">🧹 Cleaning Businesses Looking for Contract</h2><div id="cleanerList"></div>
-
-<div class="card"><h2>🏢 Office: Post Your Cleaning Need</h2><p>Free. Cleaning businesses will contact you on your WhatsApp.</p>
-<label>Office / Company Name*</label><input id="jcompany">
-<label>Contact Person Name*</label><input id="jname">
-<label>WhatsApp Number* (with country code)</label><input id="jwhatsapp" placeholder="+228 90 51 78 42">
+<div class="card"><h2>🏢 Office: Post Your Cleaning Need</h2>
+<label>Office / Company Name*</label><input id="jcompany"><label>Contact Person*</label><input id="jname">
+<label>WhatsApp Number*</label><input id="jwhatsapp" placeholder="+228 90 51 78 42">
 <label>Country*</label><select id="jcountry"><option>Togo</option><option>United States</option><option>Ghana</option><option>Benin</option><option>Ivory Coast</option><option>Other</option></select>
-<label>City*</label><input id="jcity" placeholder="Lomé">
-<label>Type of Place*</label><select id="jtype"><option>Office</option><option>House</option><option>Hotel</option><option>School</option><option>Restaurant</option><option>Shop / Store</option><option>Other</option></select>
+<label>City*</label><input id="jcity"><label>Type*</label><select id="jtype"><option>Office</option><option>House</option><option>Hotel</option><option>School</option><option>Restaurant</option><option>Shop / Store</option><option>Other</option></select>
 <label>How Often?</label><select id="jfreq"><option>Monthly Contract</option><option>Daily</option><option>Weekly</option><option>One Time</option></select>
-<label>Budget</label><input id="jbudget" placeholder="Negotiable / 100,000 FCFA per month">
-<label>Describe Your Need*</label><textarea id="jdesc" rows="4" placeholder="Office 5 rooms, cleaning every morning Monday to Friday..."></textarea>
+<label>Budget</label><input id="jbudget" placeholder="Negotiable">
+<label>Describe Your Need*</label><textarea id="jdesc" rows="4"></textarea>
 <button class="btn" onclick="addJob()">Publish Cleaning Need</button></div>
-
-<div class="card"><h2>🧹 Cleaning Business: Register Your Company</h2><p>Free. Offices will contact you on your WhatsApp for contract.</p>
-<label>Cleaning Company Name*</label><input id="ccompany">
-<label>Owner Name*</label><input id="cname">
-<label>WhatsApp Number* (with country code)</label><input id="cwhatsapp" placeholder="+228 90 51 78 42">
+<div class="card"><h2>🧹 Cleaning Business: Register</h2>
+<label>Company Name*</label><input id="ccompany"><label>Owner Name*</label><input id="cname">
+<label>WhatsApp Number*</label><input id="cwhatsapp" placeholder="+228 90 51 78 42">
 <label>Country*</label><select id="ccountry"><option>Togo</option><option>United States</option><option>Ghana</option><option>Benin</option><option>Ivory Coast</option><option>Other</option></select>
-<label>City*</label><input id="ccity" placeholder="Lomé">
-<label>Service*</label><select id="cservice"><option>Office</option><option>House</option><option>Hotel</option><option>School</option><option>Restaurant</option><option>Shop / Store</option><option>All Cleaning Services</option></select>
-<label>Price</label><input id="cprice" placeholder="Negotiable / per month">
-<label>Photo of Your Team / Work</label><input type="file" accept="image/*" onchange="readImg(event,'cimg')"><img id="cprev" style="width:100%">
-<label>About Your Business</label><textarea id="cdesc" rows="4" placeholder="We have 10 cleaners, we bring our own products and machines..."></textarea>
+<label>City*</label><input id="ccity"><label>Service*</label><select id="cservice"><option>Office</option><option>House</option><option>Hotel</option><option>School</option><option>All Cleaning Services</option></select>
+<label>Price</label><input id="cprice" placeholder="Negotiable">
+<label>Photo</label><input type="file" accept="image/*" onchange="readImg(event,'cimg')"><img id="cprev" style="width:100%">
+<label>About Your Business</label><textarea id="cdesc" rows="4"></textarea>
 <button class="btn green" onclick="addCleaner()">Publish My Cleaning Business</button></div>
 </section></div>
 
 <div id="rentals" class="page">
-<div class="hero"><h1>🚗 Car Rental & Equipment</h1><p>Rent a car, truck or equipment. Contact the owner direct on WhatsApp.</p></div>
-<div class="searchbox"><input id="rfind" onkeyup="renderRentals()" placeholder="Search car, truck, excavator, city..."><button onclick="renderRentals()">SEARCH</button></div>
-<div class="cats"><button onclick="rcat('')">All</button><button onclick="rcat('Car')">🚗 Cars</button><button onclick="rcat('Truck')">🚚 Trucks</button><button onclick="rcat('Excavator')">Excavator</button><button onclick="rcat('Generator')">Generator</button><button onclick="rcat('Tractor')">Tractor</button></div>
+<div class="hero"><h1>🚗 Car Rental & Equipment</h1><p>Contact owner direct on WhatsApp.</p></div>
+<div class="scam">⚠️ <b>SCAM WARNING:</b> See the car and papers first. Never send deposit to a stranger.
+<a class="btn red" target="_blank" href="https://wa.me/22890517842?text=Report%20scam%20rental%3A%20">🚨 Report Scam</a></div>
+<div class="searchbox"><input id="rfind" onkeyup="renderRentals()" placeholder="Search car, truck, city..."><button onclick="renderRentals()">SEARCH</button></div>
 <section><h2 class="title">Available for Rent</h2><div id="rentalList"></div>
-<div class="card"><h2>➕ Add Your Car / Equipment for Rent</h2>
-<label>Your Full Name*</label><input id="rname"><label>Company Name</label><input id="rcompany">
+<div class="card"><h2>➕ Add Car / Equipment for Rent</h2>
+<label>Full Name*</label><input id="rname"><label>Company</label><input id="rcompany">
 <label>WhatsApp Number*</label><input id="rwhatsapp" placeholder="+228 90 51 78 42">
 <label>Country*</label><select id="rcountry"><option>Togo</option><option>United States</option><option>Ghana</option><option>Benin</option><option>Ivory Coast</option><option>Other</option></select>
 <label>City*</label><input id="rcity"><label>Type*</label><select id="rtype"><option>Car</option><option>Truck</option><option>Excavator</option><option>Generator</option><option>Tractor</option><option>Other Equipment</option></select>
-<label>Car / Equipment Name*</label><input id="rtitle" placeholder="Toyota Corolla 2020">
-<label>Price per Day</label><input id="rprice" placeholder="25,000 FCFA / day">
-<label>Photo</label><input type="file" accept="image/*" onchange="readImg(event,'rimg')"><img id="rprev" style="width:100%">
+<label>Name*</label><input id="rtitle" placeholder="Toyota Corolla 2020">
+<label>Price per Day</label><input id="rprice"><label>Photo</label><input type="file" accept="image/*" onchange="readImg(event,'rimg')"><img id="rprev" style="width:100%">
 <label>Description</label><textarea id="rdesc" rows="4"></textarea>
 <button class="btn green" onclick="addRental()">Publish My Rental</button></div></section></div>
 
-<div id="buyerReg" class="page"><section><div class="card">
-<h2>Buyer Registration</h2><p>Registration FREE. Premium $15 / Gold $10 / Silver $7 / Africa 5,000 FCFA monthly.</p>
-<label>Full Name*</label><input id="bname"><label>Company Name</label><input id="bcompany">
-<label>Email*</label><input id="bemail" type="email">
+<div id="buyerReg" class="page"><section><div class="card"><h2>Buyer Registration</h2>
+<p>Free. Premium $15 / Gold $10 / Silver $7 / Africa 5,000 FCFA monthly.</p>
+<label>Full Name*</label><input id="bname"><label>Company</label><input id="bcompany"><label>Email*</label><input id="bemail" type="email">
 <label>Country*</label><select id="bcountry"><option>United States</option><option>Togo</option><option>Ghana</option><option>Benin</option><option>Ivory Coast</option><option>Other</option></select>
-<label>City</label><input id="bcity"><label>WhatsApp Number*</label><input id="bphone">
-<label>Product You Want To Buy*</label><input id="bproduct"><label>Quantity</label><input id="bqty">
-<label>Profile Photo</label><input type="file" accept="image/*" onchange="readImg(event,'bimg')"><img id="bprev" style="width:100%">
+<label>City</label><input id="bcity"><label>WhatsApp*</label><input id="bphone">
+<label>Product To Buy*</label><input id="bproduct"><label>Quantity</label><input id="bqty">
+<label>Photo</label><input type="file" accept="image/*" onchange="readImg(event,'bimg')"><img id="bprev" style="width:100%">
 <label>About You</label><textarea id="bdesc" rows="4"></textarea>
 <label>Plan</label><select id="bplan"><option>Free</option><option>Premium - $15/month</option><option>Gold - $10/month</option><option>Silver - $7/month</option><option>Africa - 5000 FCFA/month</option></select>
 <button class="btn" onclick="register('buyer')">Register as Buyer</button></div></section></div>
 
-<div id="sellerReg" class="page"><section><div class="card">
-<h2>Seller Registration</h2><p>Registration FREE. Premium $15 / Gold $10 / Silver $7 / Africa 5,000 FCFA monthly.</p>
-<label>Full Name*</label><input id="sname"><label>Company Name*</label><input id="scompany">
-<label>Email*</label><input id="semail" type="email">
+<div id="sellerReg" class="page"><section><div class="card"><h2>Seller Registration</h2>
+<p>Free. Premium $15 / Gold $10 / Silver $7 / Africa 5,000 FCFA monthly.</p>
+<label>Full Name*</label><input id="sname"><label>Company*</label><input id="scompany"><label>Email*</label><input id="semail" type="email">
 <label>Country*</label><select id="scountry"><option>Togo</option><option>United States</option><option>Ghana</option><option>Benin</option><option>Ivory Coast</option><option>Other</option></select>
-<label>City</label><input id="scity"><label>WhatsApp Number*</label><input id="sphone">
-<label>Profile Photo</label><input type="file" accept="image/*" onchange="readImg(event,'simg')"><img id="sprev" style="width:100%">
-<hr><h3>Upload Your Product</h3><label>Product Name*</label><input id="sproduct">
+<label>City</label><input id="scity"><label>WhatsApp*</label><input id="sphone">
+<label>Photo</label><input type="file" accept="image/*" onchange="readImg(event,'simg')"><img id="sprev" style="width:100%">
+<hr><h3>Upload Product</h3><label>Product Name*</label><input id="sproduct">
 <label>Category</label><select id="scat"><option>Agriculture & Food</option><option>Scrap Materials</option><option>Construction Materials</option><option>Other</option></select>
 <label>Price</label><input id="sprice" placeholder="Negotiable"><label>Quantity</label><input id="sqty">
 <label>Product Photo</label><input type="file" accept="image/*" onchange="readImg(event,'pimg')"><img id="pprev" style="width:100%">
@@ -124,84 +133,62 @@ footer{background:#073b7a;color:#fff;text-align:center;padding:22px 14px}
 <button onclick="show('sellerReg',this)">🛒<br>Seller</button>
 <button onclick="show('rentals',this)">🚗<br>Rentals</button>
 <button onclick="show('cleaning',this)">🧹<br>Cleaning</button>
+<button onclick="show('myprofile',this)">👤<br>Profile</button>
 </nav>
 <script>
 let mode='seller',imgs={};
-let seed=[{type:'seller',name:'Komlan BESSAH',company:"Dreamer's City",email:'tradelinkglobal9@gmail.com',country:'Togo',city:'Lomé',phone:'+228 90 51 78 42',plan:'Premium',
-photo:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000',
-products:[
+let seed=[{type:'seller',name:'Komlan BESSAH',company:"Dreamer's City",email:'tradelinkglobal9@gmail.com',country:'Togo',city:'Lomé',phone:'+228 90 51 78 42',plan:'Premium',photo:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000',products:[
 {name:'Dried Pineapple',price:'Negotiable',qty:'Wholesale',desc:'Organic dried pineapple from Togo.',img:'https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?w=800'},
 {name:'Organic Pineapple',price:'Negotiable',qty:'Wholesale',desc:'Fresh organic pineapple.',img:'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=800'},
 {name:'Organic Mangoes',price:'Negotiable',qty:'Wholesale',desc:'Fresh and dried organic mangoes.',img:'https://images.unsplash.com/photo-1553279768-865429fa0078?w=800'},
 {name:'Fresh Fruits',price:'Negotiable',qty:'Wholesale & Retail',desc:'All fresh fruits and vegetables.',img:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=800'},
 {name:'Construction Materials',price:'Negotiable',qty:'Wholesale & Retail',desc:'Cement, iron, roofing sheets, wood, tiles.',img:'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800'}]}];
-function waLink(p,m){return 'https://wa.me/'+(p||'').replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(m)}
-function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}window.scrollTo(0,0)}
+function wa(p,m){return 'https://wa.me/'+(p||'').replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(m)}
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}if(id=='myprofile')renderMy();window.scrollTo(0,0)}
 function tab(t){mode=t;tabB.classList.toggle('active',t=='buyer');tabS.classList.toggle('active',t=='seller');listTitle.textContent=t=='buyer'?'Latest Buy Leads':'Featured Suppliers';render()}
-function cat(q){find.value=q;render()} function rcat(q){rfind.value=q;renderRentals()} function ccat(q){cfind.value=q;renderCleaning()}
-function readImg(e,key){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{imgs[key]=r.result;document.getElementById({bimg:'bprev',simg:'sprev',rimg:'rprev',cimg:'cprev',pimg:'pprev'}[key]).src=r.result};r.readAsDataURL(f)}
-function getData(){return JSON.parse(localStorage.getItem('tlg_users2')||'[]').concat(seed)}
-function getRentals(){return JSON.parse(localStorage.getItem('tlg_rentals')||'[]')}
-function getJobs(){return JSON.parse(localStorage.getItem('tlg_clean_jobs')||'[]')}
-function getCleaners(){return JSON.parse(localStorage.getItem('tlg_cleaners')||'[]')}
-function save(key,data){try{localStorage.setItem(key,JSON.stringify(data));return true}catch(e){alert('Photo too big');return false}}
-function addJob(){
-if(!jcompany.value||!jname.value||!jwhatsapp.value||!jcity.value||!jdesc.value)return alert('Fill Company, Name, WhatsApp, City, Description');
-let j={company:jcompany.value,name:jname.value,whatsapp:jwhatsapp.value,country:jcountry.value,city:jcity.value,type:jtype.value,freq:jfreq.value,budget:jbudget.value||'Negotiable',desc:jdesc.value};
-let d=getJobs();d.unshift(j);if(!save('tlg_clean_jobs',d))return;
-alert('Cleaning need published! Cleaning businesses can contact you on WhatsApp.');cfind.value='';renderCleaning();window.scrollTo(0,0)}
-function addCleaner(){
-if(!ccompany.value||!cname.value||!cwhatsapp.value||!ccity.value)return alert('Fill Company, Owner Name, WhatsApp, City');
-let c={company:ccompany.value,name:cname.value,whatsapp:cwhatsapp.value,country:ccountry.value,city:ccity.value,service:cservice.value,price:cprice.value||'Negotiable',desc:cdesc.value,img:imgs.cimg||''};
-let d=getCleaners();d.unshift(c);if(!save('tlg_cleaners',d))return;
-alert('Cleaning business published! Offices can contact you on WhatsApp.');cfind.value='';renderCleaning();window.scrollTo(0,0)}
+function cat(q){find.value=q;render()}
+function readImg(e,k){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{imgs[k]=r.result;document.getElementById({bimg:'bprev',simg:'sprev',rimg:'rprev',cimg:'cprev',pimg:'pprev'}[k]).src=r.result};r.readAsDataURL(f)}
+function get(k){return JSON.parse(localStorage.getItem(k)||'[]')}
+function save(k,d){try{localStorage.setItem(k,JSON.stringify(d));return true}catch(e){alert('Photo too big');return false}}
+function getData(){return get('tlg_users2').concat(seed)}
+function delPost(key,i){if(!confirm('Delete this post?'))return;let d=get(key);d.splice(i,1);save(key,d);renderMy();render();renderRentals();renderCleaning()}
+function renderMy(){let h='';
+get('tlg_users2').forEach((u,i)=>h+=`<div class="card"><span class="tag">${u.type.toUpperCase()}</span><h3>${u.company||u.name}</h3><p>${u.products[0].name}<br>${u.city||''}, ${u.country}</p><button class="btn red" onclick="delPost('tlg_users2',${i})">🗑 Delete</button></div>`);
+get('tlg_rentals').forEach((r,i)=>h+=`<div class="card"><span class="tag">🚗 RENTAL</span><h3>${r.title}</h3><p>${r.price}<br>${r.city}, ${r.country}</p><button class="btn red" onclick="delPost('tlg_rentals',${i})">🗑 Delete</button></div>`);
+get('tlg_clean_jobs').forEach((j,i)=>h+=`<div class="card"><span class="tag2">🏢 CLEANING NEED</span><h3>${j.company}</h3><p>${j.type} • ${j.freq}<br>${j.city}, ${j.country}</p><button class="btn red" onclick="delPost('tlg_clean_jobs',${i})">🗑 Delete</button></div>`);
+get('tlg_cleaners').forEach((c,i)=>h+=`<div class="card"><span class="tag">🧹 CLEANING BUSINESS</span><h3>${c.company}</h3><p>${c.service}<br>${c.city}, ${c.country}</p><button class="btn red" onclick="delPost('tlg_cleaners',${i})">🗑 Delete</button></div>`);
+myPosts.innerHTML=h||'<div class="card"><p>No post yet on this phone. Register as Buyer, Seller, Rental or Cleaning.</p></div>'}
+function addJob(){if(!jcompany.value||!jname.value||!jwhatsapp.value||!jcity.value||!jdesc.value)return alert('Fill Company, Name, WhatsApp, City, Description');
+let d=get('tlg_clean_jobs');d.unshift({company:jcompany.value,name:jname.value,whatsapp:jwhatsapp.value,country:jcountry.value,city:jcity.value,type:jtype.value,freq:jfreq.value,budget:jbudget.value||'Negotiable',desc:jdesc.value});
+if(save('tlg_clean_jobs',d)){alert('Published!');renderCleaning();window.scrollTo(0,0)}}
+function addCleaner(){if(!ccompany.value||!cname.value||!cwhatsapp.value||!ccity.value)return alert('Fill Company, Owner, WhatsApp, City');
+let d=get('tlg_cleaners');d.unshift({company:ccompany.value,name:cname.value,whatsapp:cwhatsapp.value,country:ccountry.value,city:ccity.value,service:cservice.value,price:cprice.value||'Negotiable',desc:cdesc.value,img:imgs.cimg||''});
+if(save('tlg_cleaners',d)){alert('Published!');renderCleaning();window.scrollTo(0,0)}}
 function renderCleaning(){let q=(cfind.value||'').toLowerCase();
-let jobs=getJobs().filter(j=>JSON.stringify(j).toLowerCase().includes(q));
-jobList.innerHTML=jobs.length?'':'<div class="card"><p>No office need yet. Office, post your need below, free.</p></div>';
-jobs.forEach(j=>{jobList.innerHTML+=`<div class="card"><span class="tag2">🏢 NEED CLEANING • ${j.type} • ${j.freq}</span>
-<h3 style="color:#073b7a">${j.company}</h3><p>📍 ${j.city}, ${j.country}<br>Contact: ${j.name}<br><b>Budget: ${j.budget}</b><br>${j.desc}</p>
-<a class="btn wa" target="_blank" href="${waLink(j.whatsapp,'Hello '+j.name+', I am a cleaning business. I saw on TradeLink Global that '+j.company+' needs '+j.type+' cleaning ('+j.freq+'). I want this contract. Can we talk?')}">💬 WhatsApp Office: ${j.whatsapp}</a></div>`});
-let cleaners=getCleaners().filter(c=>JSON.stringify(c).toLowerCase().includes(q));
-cleanerList.innerHTML=cleaners.length?'':'<div class="card"><p>No cleaning business yet. Register yours below, free.</p></div>';
-cleaners.forEach(c=>{cleanerList.innerHTML+=`<div class="card"><span class="tag">🧹 CLEANING BUSINESS • ${c.service}</span>
-${c.img?`<img src="${c.img}" style="width:100%;height:220px;object-fit:cover;margin-top:10px">`:''}
-<h3 style="color:#073b7a">${c.company}</h3><p>Owner: ${c.name}<br>📍 ${c.city}, ${c.country}<br><b>Price: ${c.price}</b><br>${c.desc||''}</p>
-<a class="btn wa" target="_blank" href="${waLink(c.whatsapp,'Hello '+c.name+', I saw your cleaning business '+c.company+' on TradeLink Global. I need cleaning service. Can we talk about a contract?')}">💬 WhatsApp Cleaning Business: ${c.whatsapp}</a></div>`});}
-function addRental(){
-if(!rname.value||!rwhatsapp.value||!rtitle.value||!rcity.value)return alert('Fill Name, WhatsApp, Car/Equipment Name, City');
-let r={name:rname.value,company:rcompany.value,whatsapp:rwhatsapp.value,country:rcountry.value,city:rcity.value,type:rtype.value,title:rtitle.value,price:rprice.value||'Negotiable',desc:rdesc.value,img:imgs.rimg||''};
-let d=getRentals();d.unshift(r);if(!save('tlg_rentals',d))return;
-alert('Rental published!');rfind.value='';renderRentals();window.scrollTo(0,0)}
-function renderRentals(){let q=(rfind.value||'').toLowerCase(),data=getRentals().filter(r=>JSON.stringify(r).toLowerCase().includes(q));
-rentalList.innerHTML=data.length?'':'<div class="card"><p>No car or equipment yet. Add yours below, free.</p></div>';
-data.forEach(r=>{rentalList.innerHTML+=`<div class="card"><span class="tag">FOR RENT • ${r.type}</span>
-${r.img?`<img src="${r.img}" style="width:100%;height:220px;object-fit:cover;margin-top:10px">`:''}
-<h3 style="color:#073b7a">${r.title}</h3><p><b>${r.price}</b><br>📍 ${r.city}, ${r.country}<br>Owner: ${r.company||r.name}<br>${r.desc||''}</p>
-<a class="btn wa" target="_blank" href="${waLink(r.whatsapp,'Hello '+r.name+', I saw your '+r.title+' for rent on TradeLink Global. Is it available?')}">💬 WhatsApp Owner: ${r.whatsapp}</a></div>`});}
+let jobs=get('tlg_clean_jobs').filter(j=>JSON.stringify(j).toLowerCase().includes(q));
+jobList.innerHTML=jobs.length?'':'<div class="card"><p>No office need yet.</p></div>';
+jobs.forEach(j=>jobList.innerHTML+=`<div class="card"><span class="tag2">🏢 NEED CLEANING • ${j.type} • ${j.freq}</span><h3 style="color:#073b7a">${j.company}</h3><p>📍 ${j.city}, ${j.country}<br>Contact: ${j.name}<br><b>Budget: ${j.budget}</b><br>${j.desc}</p><a class="btn wa" target="_blank" href="${wa(j.whatsapp,'Hello '+j.name+', I am a cleaning business. I saw '+j.company+' needs cleaning on TradeLink Global. I want this contract.')}">💬 WhatsApp Office: ${j.whatsapp}</a></div>`);
+let cs=get('tlg_cleaners').filter(c=>JSON.stringify(c).toLowerCase().includes(q));
+cleanerList.innerHTML=cs.length?'':'<div class="card"><p>No cleaning business yet.</p></div>';
+cs.forEach(c=>cleanerList.innerHTML+=`<div class="card"><span class="tag">🧹 CLEANING • ${c.service}</span>${c.img?`<img src="${c.img}" style="width:100%;height:220px;object-fit:cover;margin-top:10px">`:''}<h3 style="color:#073b7a">${c.company}</h3><p>Owner: ${c.name}<br>📍 ${c.city}, ${c.country}<br><b>${c.price}</b><br>${c.desc||''}</p><a class="btn wa" target="_blank" href="${wa(c.whatsapp,'Hello '+c.name+', I need cleaning service from '+c.company+'. I saw you on TradeLink Global.')}">💬 WhatsApp: ${c.whatsapp}</a></div>`)}
+function addRental(){if(!rname.value||!rwhatsapp.value||!rtitle.value||!rcity.value)return alert('Fill Name, WhatsApp, Name, City');
+let d=get('tlg_rentals');d.unshift({name:rname.value,company:rcompany.value,whatsapp:rwhatsapp.value,country:rcountry.value,city:rcity.value,type:rtype.value,title:rtitle.value,price:rprice.value||'Negotiable',desc:rdesc.value,img:imgs.rimg||''});
+if(save('tlg_rentals',d)){alert('Published!');renderRentals();window.scrollTo(0,0)}}
+function renderRentals(){let q=(rfind.value||'').toLowerCase(),d=get('tlg_rentals').filter(r=>JSON.stringify(r).toLowerCase().includes(q));
+rentalList.innerHTML=d.length?'':'<div class="card"><p>No rental yet.</p></div>';
+d.forEach(r=>rentalList.innerHTML+=`<div class="card"><span class="tag">FOR RENT • ${r.type}</span>${r.img?`<img src="${r.img}" style="width:100%;height:220px;object-fit:cover;margin-top:10px">`:''}<h3 style="color:#073b7a">${r.title}</h3><p><b>${r.price}</b><br>📍 ${r.city}, ${r.country}<br>Owner: ${r.company||r.name}<br>${r.desc||''}</p><a class="btn wa" target="_blank" href="${wa(r.whatsapp,'Hello '+r.name+', is your '+r.title+' available for rent?')}">💬 WhatsApp Owner: ${r.whatsapp}</a></div>`)}
 function register(type){let u;
 if(type=='buyer'){if(!bname.value||!bemail.value||!bproduct.value)return alert('Fill Name, Email, Product');
-u={type,name:bname.value,company:bcompany.value,email:bemail.value,country:bcountry.value,city:bcity.value,phone:bphone.value,plan:bplan.value,photo:imgs.bimg||'',products:[{name:'Wanted: '+bproduct.value,price:'Negotiable',qty:bqty.value,desc:bdesc.value,img:''}]};}
+u={type,name:bname.value,company:bcompany.value,email:bemail.value,country:bcountry.value,city:bcity.value,phone:bphone.value,plan:bplan.value,photo:imgs.bimg||'',products:[{name:'Wanted: '+bproduct.value,price:'Negotiable',qty:bqty.value,desc:bdesc.value,img:''}]}}
 else{if(!sname.value||!scompany.value||!semail.value||!sproduct.value)return alert('Fill Name, Company, Email, Product');
-u={type,name:sname.value,company:scompany.value,email:semail.value,country:scountry.value,city:scity.value,phone:sphone.value,plan:splan.value,photo:imgs.simg||'',products:[{name:sproduct.value,price:sprice.value||'Negotiable',qty:sqty.value,desc:sdesc.value,img:imgs.pimg||''}]};}
-let d=JSON.parse(localStorage.getItem('tlg_users2')||'[]');d.unshift(u);if(!save('tlg_users2',d))return;
-alert('Registration successful!');tab(type);show('home',document.querySelector('nav button'));}
-function render(){let q=(find.value||'').toLowerCase(),data=getData().filter(u=>u.type==mode&&JSON.stringify(u).toLowerCase().includes(q));
-list.innerHTML=data.length?'':'<div class="card"><p>No '+mode+' yet. Register free.</p></div>';
-data.forEach(u=>{list.innerHTML+=`<div class="card"><span class="tag">${u.type=='buyer'?'BUY LEAD':'SUPPLIER'}</span>
-<div class="profile" style="margin-top:10px"><div class="avatar">${(u.company||u.name)[0]}</div><div><b style="font-size:20px;color:#073b7a">${u.company||u.name}</b><br>${u.name}<br>${u.type=='buyer'?'Buyer':'Seller'} • ${u.city||''}, ${u.country}<br>📞 ${u.phone||''}<br><span class="verified">☑ VERIFIED ${u.plan}</span></div></div>
-<h3>${u.products.length} Product(s)</h3><div class="grid">${u.products.map(p=>`<div>${p.img?`<img src="${p.img}">`:''}<b>${p.name}</b><br>${p.price||'Negotiable'}<br><small>${p.qty||''}</small></div>`).join('')}</div>
-<button class="btn" onclick="openProfile(${getData().indexOf(u)})">Contact / View Profile</button>
-${u.phone?`<a class="btn wa" target="_blank" href="${waLink(u.phone,'Hello '+(u.company||u.name)+', I saw you on TradeLink Global.')}">💬 WhatsApp</a>`:''}</div>`});}
+u={type,name:sname.value,company:scompany.value,email:semail.value,country:scountry.value,city:scity.value,phone:sphone.value,plan:splan.value,photo:imgs.simg||'',products:[{name:sproduct.value,price:sprice.value||'Negotiable',qty:sqty.value,desc:sdesc.value,img:imgs.pimg||''}]}}
+let d=get('tlg_users2');d.unshift(u);if(save('tlg_users2',d)){alert('Registration successful!');tab(type);show('home',document.querySelector('nav button'))}}
+function render(){let q=(find.value||'').toLowerCase(),d=getData().filter(u=>u.type==mode&&JSON.stringify(u).toLowerCase().includes(q));
+list.innerHTML=d.length?'':'<div class="card"><p>No '+mode+' yet.</p></div>';
+d.forEach(u=>list.innerHTML+=`<div class="card"><span class="tag">${u.type=='buyer'?'BUY LEAD':'SUPPLIER'}</span><div class="profile" style="margin-top:10px"><div class="avatar">${(u.company||u.name)[0]}</div><div><b style="font-size:20px;color:#073b7a">${u.company||u.name}</b><br>${u.name}<br>${u.city||''}, ${u.country}<br>📞 ${u.phone||''}<br><span class="verified">☑ VERIFIED ${u.plan}</span></div></div><h3>${u.products.length} Product(s)</h3><div class="grid">${u.products.map(p=>`<div>${p.img?`<img src="${p.img}">`:''}<b>${p.name}</b><br>${p.price||'Negotiable'}</div>`).join('')}</div><button class="btn" onclick="openProfile(${getData().indexOf(u)})">View Profile</button>${u.phone?`<a class="btn wa" target="_blank" href="${wa(u.phone,'Hello '+(u.company||u.name)+', I saw you on TradeLink Global.')}">💬 WhatsApp</a>`:''}</div>`)}
 function openProfile(i){let u=getData()[i];if(!u)return;
-profileBox.innerHTML=`<div class="card">${u.photo?`<img src="${u.photo}">`:''}
-<div class="profile"><div class="avatar">${(u.company||u.name)[0]}</div><div><h2>${u.company||u.name}</h2><p><b>${u.name}</b><br>${u.city||''}, ${u.country}<br>📞 <b>${u.phone||''}</b><br>✉️ ${u.email}<br><span class="verified">☑ VERIFIED ${u.plan}</span></p></div></div>
-<a class="btn wa" target="_blank" href="${waLink(u.phone,'Hello '+(u.company||u.name)+', I saw you on TradeLink Global.')}">💬 WhatsApp ${u.phone||''}</a>
-<a class="btn blue" href="mailto:${u.email}">✉️ Email</a></div>
-<h2 class="title">All Products - ${u.company||u.name}</h2>
-<div class="grid">${u.products.map(p=>`<div class="card" style="margin:0">${p.img?`<img src="${p.img}" style="width:100%;height:150px;object-fit:cover">`:''}<h3>${p.name}</h3><p>${p.desc||''}<br><b>${p.price||'Negotiable'}</b><br>${p.qty||''}</p></div>`).join('')}</div>`;
-show('profile');}
+profileBox.innerHTML=`<div class="card">${u.photo?`<img src="${u.photo}">`:''}<div class="profile"><div class="avatar">${(u.company||u.name)[0]}</div><div><h2>${u.company||u.name}</h2><p><b>${u.name}</b><br>${u.city||''}, ${u.country}<br>📞 ${u.phone||''}<br>✉️ ${u.email}<br><span class="verified">☑ VERIFIED ${u.plan}</span></p></div></div><a class="btn wa" target="_blank" href="${wa(u.phone,'Hello '+(u.company||u.name)+', I saw you on TradeLink Global.')}">💬 WhatsApp</a><a class="btn blue" href="mailto:${u.email}">✉️ Email</a></div><h2 class="title">Products</h2><div class="grid">${u.products.map(p=>`<div class="card" style="margin:0">${p.img?`<img src="${p.img}" style="width:100%;height:150px;object-fit:cover">`:''}<h3>${p.name}</h3><p>${p.desc||''}<br><b>${p.price||'Negotiable'}</b><br>${p.qty||''}</p></div>`).join('')}</div>`;show('profile')}
 function setLang(l){localStorage.setItem('lang',l);alert(l=='fr'?'Français sélectionné':'English selected')}
-render();renderRentals();renderCleaning();
-if(location.hash=='#cleaning')show('cleaning');
-if(location.hash=='#rentals')show('rentals');
+render();renderRentals();renderCleaning();renderMy();
+if(location.hash=='#cleaning')show('cleaning');if(location.hash=='#rentals')show('rentals');if(location.hash=='#profile')show('myprofile');
 </script></body></html>
